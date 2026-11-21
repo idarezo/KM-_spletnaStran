@@ -1,0 +1,8 @@
+.footer {
+  padding: 1rem;
+  border-top: 1px solid currentColor;
+}
+
+.footer address {
+  font-style: normal;
+}

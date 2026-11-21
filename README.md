@@ -36,11 +36,16 @@ npm run dev     # razvojni strežnik na http://localhost:3000
 
 ```
 src/
-└── app/
-    ├── layout.tsx        # korenski layout
-    ├── page.tsx          # domača stran
-    ├── page.module.css   # slogi domače strani
-    └── globals.css       # reset in skupni slogi
+├── app/            # poti (App Router): /, /dogodki, /projekti, /novice,
+│                   #   /clanstvo, /o-nas, /kontakt + [slug] za dogodke, projekte, novice
+├── components/     # ponovno uporabne komponente (layout, ui, home, events, projects, news, team, membership)
+├── data/           # lokalni VZORČNI podatki (placeholderji, ne prava vsebina)
+├── lib/            # content.ts (dostop do vsebine), formatDate.ts
+└── types/          # TypeScript tipi vsebine
 ```
+
+Strani in komponente berejo vsebino samo prek `src/lib/content.ts`, zato bo
+zamenjava lokalnih podatkov s Sanity CMS omejena na to datoteko.
+Vsa trenutna vsebina je vzorčna in označena kot placeholder.
 
 Za uvoze je nastavljen alias `@/*` → `src/*`.
