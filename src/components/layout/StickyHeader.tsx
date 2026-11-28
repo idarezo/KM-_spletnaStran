@@ -11,7 +11,9 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener("scroll", onChange);
 }
 
-const getSnapshot = () => window.scrollY > STUCK_THRESHOLD;
+const getStuck = () => window.scrollY > STUCK_THRESHOLD;
+/** Senca pod glavo se pokaže takoj, ko stran ni več na samem vrhu. */
+const getScrolled = () => window.scrollY > 0;
 const getServerSnapshot = () => false;
 
 /**
@@ -21,7 +23,10 @@ const getServerSnapshot = () => false;
  * Posodobi se samo ob prehodu čez prag (ne ob vsakem pikslu drsenja).
  */
 export function StickyHeader({ children }: { children: ReactNode }) {
-  const stuck = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const stuck = useSyncExternalStore(subscribe, getStuck, getServerSnapshot);
+  const scrolled = useSyncExternalStore(subscribe, getScrolled, getServerSnapshot);
 
-  return <header className={`${styles.header} ${stuck ? styles.stuck : ""}`}>{children}</header>;
+  const className = `${styles.header} ${stuck ? styles.stuck : ""} ${scrolled ? styles.scrolled : ""}`;
+
+  return <header className={className}>{children}</header>;
 }

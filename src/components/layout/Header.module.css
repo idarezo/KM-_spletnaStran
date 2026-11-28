@@ -36,10 +36,17 @@
   height: var(--bar-height);
   padding-inline: var(--page-gutter);
   background-color: transparent;
+  /* Mehka rdeča senca (#EB1C38); na vrhu strani popolnoma prosojna. */
+  box-shadow: 0 10px 24px -6px rgba(235, 28, 56, 0);
   pointer-events: auto;
   transition:
     height 0.25s ease,
-    background-color 0.25s ease;
+    background-color 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+.scrolled .inner {
+  box-shadow: 0 10px 24px -6px rgba(235, 28, 56, 0.4);
 }
 
 /* Polna barva po pomiku in ob odprtem mobilnem meniju. */
