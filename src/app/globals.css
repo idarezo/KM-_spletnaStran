@@ -58,12 +58,12 @@ body {
   --page-gutter: clamp(1rem, 4vw, 3rem);
   --page-padding-block: 1rem;
   /* Višina okvirja glave (glava je lepljiva); uporablja jo tudi rdeči pas za glavo spodaj. */
-  --header-height: 4.5rem;
+  --header-height: 3.5rem;
 }
 
 @media (min-width: 64rem) {
   :root {
-    --header-height: 5.5rem;
+    --header-height: 4rem;
   }
 }
 

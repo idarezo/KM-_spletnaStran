@@ -21,6 +21,7 @@ export default function ContactPage() {
     <>
       <PageHero
         echo
+        underline
         title="Maš idejo? Čuj, piši nam!"
         lead="Vprašanje, predlog ali ideja za dogodek? Oglasi se, pa se dogovorimo."
       />

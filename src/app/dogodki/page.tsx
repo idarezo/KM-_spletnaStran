@@ -25,6 +25,7 @@ export default async function EventsPage() {
     <>
       <PageHero
         echo
+        underline
         title="Kaj dogaja?"
         lead="Poglej, kje se naslednjič vidimo."
         compact

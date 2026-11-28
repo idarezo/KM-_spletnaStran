@@ -20,12 +20,20 @@
 }
 
 .heading {
-  max-width: 14ch;
+  max-width: 18ch;
   font-size: clamp(2.25rem, 6vw, 5.25rem);
   letter-spacing: -0.02em;
   line-height: 0.92;
   text-transform: uppercase;
   overflow-wrap: anywhere;
+}
+
+/* Obrobljene črke v slogu objav KMŠ (kot »Poslanstvo« na strani O nas). */
+.heading {
+  color: transparent;
+  /* Več razmika, da se obrobe sosednjih črk ne prekrivajo. */
+  letter-spacing: 0.015em;
+  -webkit-text-stroke: 0.028em var(--color-white);
 }
 
 /* Ročno narisani poudarki (DrawnStroke). */

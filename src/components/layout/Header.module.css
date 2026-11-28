@@ -1,17 +1,13 @@
 /*
  * Lepljiva (sticky) glava z belim besedilom in rumenim poudarkom; vedno NAD vsebino
  * (z-index 1000), zato nobena fotografija ne prekrije logotipa, menija ali gumba.
- *  - Na vrhu strani je glava prosojna. Burgundski pas za njo je del ozadja strani
- *    (globals.css, body), zato fotografije kolaža segajo v ta pas in niso odsekane.
- *  - Po pomiku (.stuck) je vrstica polna burgundska in se zmanjša (nižja vrstica,
- *    manjši logotip). Višina okvirja (.header) je ves čas enaka, zato ni premikov
- *    postavitve; zmanjša se samo vrstica (.inner).
+ *  - Glava je ves čas enako velika. Na vrhu strani je prosojna: burgundski pas za njo je del
+ *    ozadja strani (globals.css, body), zato fotografije kolaža segajo vanj in niso odrezane.
+ *    Po pomiku (.stuck) dobi polno barvo, kasneje še mehko rdečo senco.
  */
 .header {
-  /* --header-height je globalna (globals.css). Spodnji pas okvirja je prost za fotografije (--hang). */
-  --hang: 1.25rem;
-  --bar-height: calc(var(--header-height) - var(--hang));
-  --bar-compact: 3.25rem;
+  /* --header-height je globalna (globals.css); vrstica je enako visoka na vrhu in med drsenjem. */
+  --bar-height: var(--header-height);
   --ink: #181818;
   --cream: #f4f0e9;
 
@@ -24,10 +20,6 @@
   pointer-events: none;
 }
 
-.stuck {
-  --bar-height: var(--bar-compact);
-}
-
 .inner {
   position: relative;
   display: flex;
@@ -36,11 +28,16 @@
   gap: 1.5rem;
   height: var(--bar-height);
   padding-inline: var(--page-gutter);
+  /* Na vrhu prosojna (za njo je enako obarvan pas), zato fotografije kolaža lebdijo nad njo. */
   background-color: transparent;
   pointer-events: auto;
-  transition:
-    height 0.4s ease-in-out,
-    background-color 0.4s ease-in-out;
+  transition: background-color 0.4s ease-in-out;
+}
+
+/* Polna barva po pomiku in ob odprtem mobilnem meniju. */
+.stuck .inner,
+.inner:has(.panelOpen) {
+  background-color: var(--color-burgundy);
 }
 
 /*
@@ -63,12 +60,6 @@
   transition: opacity 0.4s ease-in-out;
 }
 
-/* Polna barva po pomiku in ob odprtem mobilnem meniju. */
-.stuck .inner,
-.inner:has(.panelOpen) {
-  background-color: var(--color-burgundy);
-}
-
 .logo {
   display: block;
 }
@@ -76,11 +67,6 @@
 .logoImage {
   display: block;
   width: auto;
-  height: 2.75rem;
-  transition: height 0.4s ease-in-out;
-}
-
-.stuck .logoImage {
   height: 2.25rem;
 }
 
@@ -98,7 +84,7 @@
 
 .links {
   display: flex;
-  gap: clamp(1.25rem, 2.2vw, 2.25rem);
+  gap: clamp(1rem, 2.2vw, 2.25rem);
   list-style: none;
 }
 
@@ -108,8 +94,10 @@
   display: inline-block;
   padding-block: 0.4rem;
   color: #fff;
-  font-size: 1rem;
+  /* Večja pisava; na ožjih namiznih zaslonih nekoliko manjša, da vse ostane v eni vrstici. */
+  font-size: clamp(1.05rem, 0.4rem + 1vw, 1.2rem);
   font-weight: 500;
+  white-space: nowrap;
   letter-spacing: 0.01em;
   text-decoration: none;
   transition: color 0.22s ease;
@@ -150,7 +138,7 @@
   background: var(--cream);
   box-shadow: 3px 3px 0 var(--color-primary);
   color: var(--ink);
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   line-height: 1;
@@ -298,15 +286,7 @@
 
 /* Namizni prikaz: povezave in CTA desno, hamburger in plošča skrita. */
 @media (min-width: 64rem) {
-  .header {
-    --bar-compact: 3.5rem;
-  }
-
   .logoImage {
-    height: 3.5rem;
-  }
-
-  .stuck .logoImage {
     height: 2.5rem;
   }
 
@@ -327,7 +307,6 @@
 @media (prefers-reduced-motion: reduce) {
   .inner,
   .inner::after,
-  .logoImage,
   .link,
   .link::after,
   .cta,

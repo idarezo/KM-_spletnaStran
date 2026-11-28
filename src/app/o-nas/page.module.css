@@ -131,3 +131,11 @@
   margin-top: 0.5rem;
   font-weight: 400;
 }
+
+/* Obrobljene črke v slogu objav KMŠ (samo ta naslov na temnem pasu). */
+.outline {
+  color: transparent;
+  /* Več razmika, da se obrobe sosednjih črk ne prekrivajo. */
+  letter-spacing: 0.015em;
+  -webkit-text-stroke: 0.028em var(--color-white);
+}

@@ -150,3 +150,22 @@
     transform: translate(0.09em, -0.11em);
   }
 }
+
+/* Ročno narisana podčrtava zadnje besede (DrawnStroke). */
+.underline {
+  bottom: -0.24em;
+  left: -0.02em;
+  width: 96%;
+  height: 0.28em;
+  color: var(--color-primary);
+}
+
+.dark .underline,
+.red .underline {
+  color: var(--color-yellow);
+}
+
+/* Več prostora pod naslovom, da se podčrtava ne dotika uvoda. */
+.underlined .lead {
+  margin-top: clamp(1.75rem, 3.2vw, 3rem);
+}

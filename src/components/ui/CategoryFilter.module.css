@@ -38,7 +38,22 @@
   border-color: var(--color-primary);
 }
 
-.chip[aria-pressed="true"] {
+/*
+ * Izbrana kategorija. Selektorja z .light/.dark imata enako težo kot hover in sta zapisana za
+ * njim, zato hover ne spremeni barve besedila izbranega čipa.
+ */
+/* Svetla podlaga: kot hover (bordo obroba in besedilo), a poudarjeno z debelejšo obrobo,
+   rahlo bordo podlago in navidezno krepkejšo pisavo (brez spremembe širine). */
+.light .chip[aria-pressed="true"] {
+  border-color: var(--color-burgundy);
+  background: rgba(117, 14, 28, 0.12);
+  box-shadow: inset 0 0 0 1.5px var(--color-burgundy);
+  color: var(--color-burgundy);
+  -webkit-text-stroke: 0.4px currentColor;
+}
+
+/* Temna podlaga: bordo besedilo ne bi bilo berljivo, zato polna bordo podlaga z belim. */
+.dark .chip[aria-pressed="true"] {
   border-color: var(--color-primary);
   background: var(--color-burgundy);
   color: var(--color-white);

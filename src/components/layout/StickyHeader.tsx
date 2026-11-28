@@ -3,7 +3,7 @@
 import { useSyncExternalStore, type ReactNode } from "react";
 import styles from "./Header.module.css";
 
-/** Po toliko pikslih drsenja se glava postavi nad kolaž (prej so fotografije lahko pod njo). */
+/** Po toliko pikslih drsenja glava dobi polno barvo (prej fotografije kolaža lebdijo nad njo). */
 const STUCK_THRESHOLD = 24;
 
 function subscribe(onChange: () => void) {
@@ -11,21 +11,19 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener("scroll", onChange);
 }
 
-const getStuck = () => window.scrollY > STUCK_THRESHOLD;
 /**
  * Senca se pokaže šele, ko se burgundski pas na vrhu strani (višina --header-height, največ
- * 5,5 rem = 88 px) v celoti pomakne za glavo, z nekaj rezerve, da ob vračanju na vrh izgine,
+ * 4 rem = 64 px) v celoti pomakne za glavo, z nekaj rezerve, da ob vračanju na vrh izgine,
  * preden se pas spet pokaže. Na enako obarvani podlagi bi senca delovala kot rob.
  */
-const SHADOW_THRESHOLD = 120;
+const SHADOW_THRESHOLD = 88;
 const getScrolled = () => window.scrollY > SHADOW_THRESHOLD;
+const getStuck = () => window.scrollY > STUCK_THRESHOLD;
 const getServerSnapshot = () => false;
 
 /**
- * Lepljiva glava. Na vrhu strani ima nizek z-index, zato fotografije kolaža lahko
- * segajo v rdečo glavo (logotip in navigacija sta vseeno nad njimi). Ko se stran
- * pomakne, dobi visok z-index in neprosojno ozadje, da je besedilo vedno berljivo.
- * Posodobi se samo ob prehodu čez prag (ne ob vsakem pikslu drsenja).
+ * Lepljiva glava; ob drsenju dobi mehko rdečo senco. Posodobi se samo ob prehodu čez prag
+ * (ne ob vsakem pikslu drsenja).
  */
 export function StickyHeader({ children }: { children: ReactNode }) {
   const stuck = useSyncExternalStore(subscribe, getStuck, getServerSnapshot);

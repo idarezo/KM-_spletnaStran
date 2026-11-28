@@ -26,6 +26,7 @@ export default async function AboutPage() {
     <>
       <PageHero
         echo
+        underline
         title="Mi smo KMŠ. Čuj, pridi zraven!"
         lead="Klub mariborskih študentov oblikuje ekipa mladih, ki že 25 let stremi k izboljšanju položaja mariborskih študentov in popestritvi njihovega vsakdana."
       />
@@ -74,7 +75,7 @@ export default async function AboutPage() {
 
       <Band tone="dark" labelledBy="mission-heading">
         <Reveal>
-          <h2 id="mission-heading" className={styles.heading}>
+          <h2 id="mission-heading" className={`${styles.heading} ${styles.outline}`}>
             Poslanstvo
           </h2>
           <p className={styles.textLight}>

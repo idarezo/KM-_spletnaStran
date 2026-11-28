@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { AnimatedHeading } from "./AnimatedHeading";
+import { DrawnStroke } from "./DrawnStroke";
+import { titleUnderline } from "./strokes";
 import styles from "./PageHero.module.css";
 
 type Tone = "cream" | "dark" | "red";
@@ -21,6 +23,8 @@ interface PageHeroProps {
   compact?: boolean;
   /** Odmev naslova: isto besedilo v nežni barvi, zamaknjeno za glavnim naslovom (okrasno). */
   echo?: boolean;
+  /** Ročno narisana podčrtava pod zadnjo besedo naslova. */
+  underline?: boolean;
 }
 
 /**
@@ -35,6 +39,7 @@ export function PageHero({
   decoration,
   compact = false,
   echo = false,
+  underline = false,
 }: PageHeroProps) {
   const text = (
     <>
@@ -45,7 +50,7 @@ export function PageHero({
 
   return (
     <section
-      className={`${styles.hero} ${styles[tone]} ${decoration ? styles.hasDecoration : ""} ${compact ? styles.compact : ""}`}
+      className={`${styles.hero} ${styles[tone]} ${decoration ? styles.hasDecoration : ""} ${compact ? styles.compact : ""} ${underline ? styles.underlined : ""}`}
     >
       <div className={styles.titleWrap}>
         {echo ? (
@@ -59,7 +64,15 @@ export function PageHero({
             ))}
           </span>
         ) : null}
-        <AnimatedHeading text={title} className={styles.title} />
+        <AnimatedHeading
+          text={title}
+          className={styles.title}
+          lastWordDecoration={
+            underline ? (
+              <DrawnStroke viewBox="0 0 400 50" strokes={titleUnderline} className={styles.underline} stretch />
+            ) : null
+          }
+        />
       </div>
       {decoration ? (
         <div className={styles.lower}>

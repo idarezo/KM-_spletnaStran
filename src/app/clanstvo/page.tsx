@@ -27,6 +27,7 @@ export default function MembershipPage() {
     <>
       <PageHero
         echo
+        underline
         title="Kaj čakaš? Pridi poleg!"
         lead="Včlanitev v Klub mariborskih študentov je enostavna: izpolniš prijavni obrazec in si del ekipe."
       >
@@ -71,7 +72,7 @@ export default function MembershipPage() {
 
       <Band tone="dark" labelledBy="benefits-heading">
         <Reveal>
-          <h2 id="benefits-heading" className={styles.heading}>
+          <h2 id="benefits-heading" className={`${styles.heading} ${styles.outline}`}>
             Kaj prinese članstvo?
           </h2>
           <p className={styles.benefitsLead}>

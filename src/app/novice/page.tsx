@@ -18,6 +18,7 @@ export default async function NewsPage() {
     <>
       <PageHero
         echo
+        underline
         title="Si že slišal?"
         lead="Vse frišno iz KMŠ. Obvestila, razpisi in zgodbe iz študentskega Maribora."
       >

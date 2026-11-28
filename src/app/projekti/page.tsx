@@ -20,6 +20,7 @@ export default async function ProjectsPage() {
     <>
       <PageHero
         echo
+        underline
         title="Nea samo govorimo. Tudi naredimo."
         lead="Projekti, ki jih mladi v KMŠ ustvarjamo iz leta v leto: od glasbe in humorja do delavnic in dobrodelnosti."
         decoration={<ProjectsStickers />}
