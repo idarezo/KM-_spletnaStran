@@ -1,0 +1,33 @@
+/*
+ * Temen pas čez celotno širino.
+ */
+.section {
+  margin: 0 calc(-1 * var(--page-gutter));
+  padding: clamp(3rem, 7vw, 6rem) var(--page-gutter) clamp(2.5rem, 5vw, 4rem);
+  background: var(--color-footer);
+  color: var(--color-white);
+}
+
+.heading {
+  max-width: 14ch;
+  font-size: clamp(2.25rem, 6vw, 5.25rem);
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  max-width: 32rem;
+  margin-top: 1rem;
+  color: #d8d8d8;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}

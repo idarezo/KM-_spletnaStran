@@ -1,0 +1,67 @@
+.layout {
+  display: grid;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+@media (min-width: 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+.heading {
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.formHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.address {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+  font-style: normal;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.strong {
+  color: var(--color-burgundy);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.line {
+  display: block;
+}
+
+.social {
+  margin-top: 1.25rem;
+}
+
+.link {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.link:hover {
+  color: var(--color-burgundy);
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}

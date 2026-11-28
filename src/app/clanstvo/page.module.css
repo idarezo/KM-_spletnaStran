@@ -1,0 +1,96 @@
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2rem;
+}
+
+.heading {
+  font-size: clamp(1.75rem, 4.2vw, 3.5rem);
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.conditions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  list-style: none;
+}
+
+.condition {
+  padding-top: 1rem;
+  border-top: 2px solid var(--color-ink);
+}
+
+.conditionTitle {
+  margin-top: 0.9rem;
+  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.conditionText {
+  max-width: 26rem;
+  margin-top: 0.6rem;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.stepsCta {
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.benefitsLead {
+  max-width: 36rem;
+  margin-top: 1rem;
+  color: #b0b0b0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  list-style: none;
+}
+
+.example {
+  padding-top: 1rem;
+  border-top: 1px solid #2c2c2c;
+}
+
+.example p {
+  margin-top: 0.75rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.fee {
+  max-width: 36rem;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  color: #b0b0b0;
+}
+
+.mailLink {
+  color: var(--color-white);
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.mailLink:hover {
+  color: var(--color-yellow);
+}
+
+.mailLink:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 4px;
+}

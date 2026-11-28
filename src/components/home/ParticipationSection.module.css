@@ -1,0 +1,107 @@
+/* Rdeč pas (#EB1C38) čez celotno širino. */
+.section {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3rem);
+  align-items: center;
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding: clamp(3rem, 7vw, 6rem) var(--page-gutter);
+  background: var(--color-primary);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+.heading {
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* Krepko in ≥ 1,25 rem velja za velika besedila (kontrast bele na #EB1C38 je 4,4 : 1). */
+.lead {
+  max-width: 34rem;
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.noteWrap {
+  display: inline-block;
+}
+
+/* Rumen listek: kvadratna oblika, odmaknjena senca. */
+.note {
+  display: flex;
+  min-width: min(100%, 15rem);
+  min-height: 9rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem 2rem;
+  background: var(--color-yellow);
+  box-shadow: 6px 6px 0 var(--color-burgundy);
+  color: var(--color-ink);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.note svg {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.note:hover,
+.note:focus-visible {
+  box-shadow: 9px 9px 0 var(--color-burgundy);
+  transform: translateY(-4px) rotate(3deg);
+}
+
+.note:hover svg,
+.note:focus-visible svg {
+  transform: translate(3px, -3px);
+}
+
+.note:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 5px;
+}
+
+@media (min-width: 56rem) {
+  .section {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .cta {
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note,
+  .note svg {
+    transition: none;
+  }
+
+  .note:hover,
+  .note:focus-visible,
+  .note:hover svg,
+  .note:focus-visible svg {
+    transform: none;
+  }
+}

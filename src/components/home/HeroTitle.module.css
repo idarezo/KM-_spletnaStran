@@ -1,0 +1,83 @@
+/* Naslov: »ČUJ TI,« je najbolj udaren, ostalo je manjše, »Pridi poleg!« je v polju. */
+.title {
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+.lead {
+  display: block;
+  font-size: clamp(3.75rem, 19vw, 6rem);
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+/* Barvo posamezne črke nastavlja animacija (bela → rdeča). */
+.letter {
+  color: #fff;
+}
+
+/* Srednji del je bel; čez črke samo za trenutek potuje rdeč val (barvo nastavlja animacija). */
+.waveLetter {
+  color: #fff;
+}
+
+.middle {
+  display: block;
+  margin-top: 0.4em;
+  color: #fff;
+  font-size: clamp(1.5rem, 6.5vw, 2.25rem);
+  letter-spacing: -0.01em;
+}
+
+/* Nalepka: rahlo zasukana; rdeče ozadje je ločena plast, ki se razteguje z leve. */
+.highlight {
+  position: relative;
+  display: inline-block;
+  margin-top: 0.4em;
+  padding: 0.08em 0.3em;
+  color: #fff;
+  font-size: clamp(1.5rem, 6.5vw, 2.25rem);
+  letter-spacing: -0.01em;
+  transform: rotate(-1.5deg);
+}
+
+.sticker {
+  position: absolute;
+  inset: 0;
+  background: var(--color-primary);
+  transform-origin: left center;
+  /* Pred animacijo (in brez JS) nalepke ni videti. */
+  transform: scaleX(0);
+}
+
+.highlightText {
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .lead {
+    font-size: clamp(5.5rem, 10vw, 10rem);
+  }
+
+  .middle,
+  .highlight {
+    font-size: clamp(1.75rem, 3.2vw, 3.25rem);
+  }
+}
+
+/* Zmanjšano gibanje: takoj končni videz, brez animacije. */
+@media (prefers-reduced-motion: reduce) {
+  .letter {
+    color: var(--color-primary) !important;
+  }
+
+  /* Brez vala: srednji del ostane čisto bel. */
+  .waveLetter {
+    color: #fff !important;
+  }
+
+  .sticker {
+    transform: none !important;
+  }
+}

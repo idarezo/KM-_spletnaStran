@@ -1,0 +1,161 @@
+/*
+ * Marquee čez celotno širino, tik pod Hero. Negativni zgornji odmik izniči
+ * spodnji odmik Hero (--hero-overhang), spodnji odmik pa vrne preostali prostor
+ * za fotografije, ki visijo pod Hero. Pas je nad temi fotografijami (z-index).
+ */
+.banner {
+  --marquee-height: 4rem;
+  --marquee-duration: 45s; /* čas ene polne zanke (ena skupina); večje število = počasneje */
+
+  position: relative;
+  z-index: 2;
+  height: var(--marquee-height);
+  margin: calc(-1 * var(--hero-overhang)) calc(-1 * var(--page-gutter))
+    max(0px, calc(var(--hero-overhang) - var(--marquee-height)));
+  overflow: hidden;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Samo za bralnike zaslona (besedilo se prebere enkrat). */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Trak: dve enaki skupini; premik za -50 % = ena skupina = šiv ni viden. */
+.track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  height: 100%;
+  animation: marquee var(--marquee-duration) linear infinite;
+  will-change: transform;
+}
+
+/* Pavza ob hoverju in ob fokusu znotraj pasu (če bodo dodani interaktivni elementi). */
+.banner:hover .track,
+.banner:focus-within .track {
+  animation-play-state: paused;
+}
+
+.group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.separator {
+  padding-inline: 0.9em;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 768px) {
+  .banner {
+    --marquee-height: 5.5rem;
+  }
+
+  .item {
+    font-size: 2.5rem;
+  }
+}
+
+/*
+ * Različica "BREAKING NEWS": pas čez celotno širino tik pod razdelkom novic, temno bordo ozadje,
+ * bela krepka besedila, rdeči (#EB1C38) okrasni znaki. Velikost besedila enaka naslovu "Vse novice";
+ * počasno drsenje (ena zanka ~140 s).
+ */
+.breaking {
+  --marquee-height: 3.5rem;
+  --marquee-duration: 140s;
+
+  z-index: auto;
+  margin: 0 calc(-1 * var(--page-gutter));
+  background: var(--color-burgundy);
+}
+
+.breaking .item {
+  /* Enaka velikost kot naslov "Vse novice" (NewsIndex.module.css). */
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  letter-spacing: -0.01em;
+}
+
+.breaking .separator {
+  color: var(--color-primary);
+}
+
+@media (min-width: 768px) {
+  .breaking {
+    --marquee-height: 4.75rem;
+  }
+}
+
+/*
+ * Zmanjšano gibanje: brez drsenja; prikaže se ena statična, berljiva vrstica
+ * (brez ponovitev in podvojene skupine), po potrebi prelomljena v več vrstic.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    height: auto;
+    min-height: var(--marquee-height);
+    padding-block: 0.6rem;
+    margin-bottom: max(0px, calc(var(--hero-overhang) - var(--marquee-height)));
+  }
+
+  .breaking {
+    margin-bottom: 0;
+  }
+
+  .track {
+    width: 100%;
+    height: auto;
+    animation: none;
+    will-change: auto;
+  }
+
+  .group {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    row-gap: 0.4rem;
+  }
+
+  .duplicate,
+  .repeat {
+    display: none;
+  }
+
+  /* Zadnji ločilni znak v statični vrstici ni potreben. */
+  .lastOfSet .separator {
+    display: none;
+  }
+}

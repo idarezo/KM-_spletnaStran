@@ -1,23 +1,31 @@
+import Image from "next/image";
 import Link from "next/link";
-import { navigation, siteConfig } from "@/data/site";
+import { headerCta, navigation, siteConfig } from "@/data/site";
 import styles from "./Header.module.css";
+import { HeaderNav } from "./HeaderNav";
+import { StickyHeader } from "./StickyHeader";
 
+/**
+ * Glava: logotip levo, navigacija in CTA desno (namizje) oz. hamburger (mobilno).
+ * Burgundska, lepljiva (sticky). Aktivna stran in mobilni meni sta v HeaderNav,
+ * stanje lepljivosti (z-index) v StickyHeader.
+ */
 export function Header() {
   return (
-    <header className={styles.header}>
-      {/* Začasni besedilni logotip, dokler nimamo pravega logotipa. */}
-      <Link href="/" className={styles.logo} aria-label={`${siteConfig.name} – domov`}>
-        {siteConfig.shortName}
-      </Link>
-      <nav aria-label="Glavna navigacija">
-        <ul className={styles.nav}>
-          {navigation.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href}>{item.label}</Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </header>
+    <StickyHeader>
+      <div className={styles.inner}>
+        <Link href="/" className={styles.logo}>
+          <Image
+            src="/images/logo-kms-on-dark.png"
+            alt={`${siteConfig.name} – domov`}
+            width={640}
+            height={403}
+            priority
+            className={styles.logoImage}
+          />
+        </Link>
+        <HeaderNav items={navigation} cta={headerCta} />
+      </div>
+    </StickyHeader>
   );
 }

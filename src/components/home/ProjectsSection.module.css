@@ -1,0 +1,103 @@
+/* Kremen pas čez celotno širino (negativni odmiki izničijo odmik <main>). */
+.section {
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding: clamp(3rem, 7vw, 6rem) var(--page-gutter);
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.heading {
+  max-width: 16ch;
+  font-size: clamp(2.25rem, 6vw, 5.25rem);
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.all {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-transform: uppercase;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s ease;
+}
+
+.all:hover,
+.all:focus-visible {
+  color: var(--color-primary);
+}
+
+.all:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.arrow {
+  display: inline-block;
+  white-space: pre;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.all:hover .arrow,
+.all:focus-visible .arrow {
+  transform: translate(3px, -3px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  list-style: none;
+}
+
+/* Asimetrična razporeditev na večjih zaslonih: velika, visoka (spuščena) in zamaknjena ploščica. */
+@media (min-width: 56rem) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .cell0 {
+    grid-column: 1 / 8;
+  }
+
+  .cell1 {
+    grid-column: 8 / 13;
+    margin-top: clamp(3rem, 7vw, 6rem);
+  }
+
+  .cell2 {
+    grid-column: 3 / 10;
+    /* Brez negativnega odmika, da fotografija ne prekrije opisa ploščice nad njo. */
+    margin-top: clamp(0.5rem, 2vw, 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .all,
+  .arrow {
+    transition: none;
+  }
+
+  .all:hover .arrow,
+  .all:focus-visible .arrow {
+    transform: none;
+  }
+}

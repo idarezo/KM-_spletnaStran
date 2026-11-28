@@ -1,20 +1,339 @@
+/*
+ * Lepljiva (sticky) glava z belim besedilom in rumenim poudarkom; vedno NAD vsebino
+ * (z-index 1000), zato nobena fotografija ne prekrije logotipa, menija ali gumba.
+ *  - Na vrhu strani je glava prosojna. Burgundski pas za njo je del ozadja strani
+ *    (globals.css, body), zato fotografije kolaža segajo v ta pas in niso odsekane.
+ *  - Po pomiku (.stuck) je vrstica polna burgundska in se zmanjša (nižja vrstica,
+ *    manjši logotip). Višina okvirja (.header) je ves čas enaka, zato ni premikov
+ *    postavitve; zmanjša se samo vrstica (.inner).
+ */
 .header {
+  /* --header-height je globalna (globals.css). Spodnji pas okvirja je prost za fotografije (--hang). */
+  --hang: 1.25rem;
+  --bar-height: calc(var(--header-height) - var(--hang));
+  --bar-compact: 3.25rem;
+  --ink: #181818;
+  --cream: #f4f0e9;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--header-height);
+  color: #fff;
+  /* Okvir ne sprejema klikov; vrstica (.inner) jih. Tako zmanjšana glava ne blokira vsebine pod njo. */
+  pointer-events: none;
+}
+
+.stuck {
+  --bar-height: var(--bar-compact);
+}
+
+.inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem;
-  border-bottom: 1px solid currentColor;
+  gap: 1.5rem;
+  height: var(--bar-height);
+  padding-inline: var(--page-gutter);
+  background-color: transparent;
+  pointer-events: auto;
+  transition:
+    height 0.25s ease,
+    background-color 0.25s ease;
+}
+
+/* Polna barva po pomiku in ob odprtem mobilnem meniju. */
+.stuck .inner,
+.inner:has(.panelOpen) {
+  background-color: var(--color-burgundy);
 }
 
 .logo {
-  font-weight: 700;
+  display: block;
 }
 
-.nav {
+.logoImage {
+  display: block;
+  width: auto;
+  height: 2.75rem;
+  transition: height 0.25s ease;
+}
+
+.stuck .logoImage {
+  height: 2.25rem;
+}
+
+.right {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+/* Namizna navigacija in CTA sta na mobilnem skrita (nadomesti ju hamburger). */
+.desktopNav,
+.desktopCta {
+  display: none;
+}
+
+.links {
+  display: flex;
+  gap: clamp(1.25rem, 2.2vw, 2.25rem);
   list-style: none;
+}
+
+/* Povezava: brez podčrtaja; rumena črta se ob hoverju razraste z leve proti desni. */
+.link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.4rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: color 0.22s ease;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s ease;
+}
+
+.link:hover::after,
+.link:focus-visible::after,
+.link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.link:focus-visible,
+.mobileLink:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* CTA: kremen (primarna na burgundski glavi ima samo 2,6:1; kremna s temnim besedilom 14:1), pravokoten, s primarno odmaknjeno senco. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: 2px;
+  background: var(--cream);
+  box-shadow: 3px 3px 0 var(--color-primary);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  box-shadow: 4px 4px 0 var(--color-primary);
+  transform: translate(-1px, -1px);
+}
+
+.cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.ctaArrow {
+  transition: transform 0.2s ease;
+}
+
+.cta:hover .ctaArrow,
+.cta:focus-visible .ctaArrow {
+  transform: translate(2px, -2px);
+}
+
+/* Hamburger: tri bele črte, ki se v odprtem stanju zlijejo v X. */
+.menuButton {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menuButton:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.bar {
+  position: absolute;
+  right: 0.7rem;
+  left: 0.7rem;
+  height: 2px;
+  background: #fff;
+  transition:
+    transform 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.bar:nth-child(1) {
+  top: 0.9rem;
+}
+
+.bar:nth-child(2) {
+  top: 1.3rem;
+}
+
+.bar:nth-child(3) {
+  top: 1.7rem;
+}
+
+.bar:nth-child(1).barOpen {
+  transform: translateY(0.4rem) rotate(45deg);
+}
+
+.bar:nth-child(2).barOpen {
+  opacity: 0;
+}
+
+.bar:nth-child(3).barOpen {
+  transform: translateY(-0.4rem) rotate(-45deg);
+}
+
+/*
+ * Mobilna plošča pod glavo čez celoten zaslon (z-index 400: nad kolažem tudi na
+ * vrhu strani). Zaprta je skrita (visibility) in neaktivna (inert); odpre se z
+ * rahlim zdrsom in prelivanjem.
+ */
+.panel {
+  position: fixed;
+  top: var(--bar-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1.5rem var(--page-gutter) 2rem;
+  overflow-y: auto;
+  background: var(--color-burgundy);
+  color: #fff;
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  visibility: hidden;
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    visibility 0s linear 0.22s;
+}
+
+.panelOpen {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.mobileLinks {
+  list-style: none;
+}
+
+.mobileLink {
+  display: block;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: color 0.22s ease;
+}
+
+.mobileLink:hover,
+.mobileLink:focus-visible,
+.mobileLink[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+
+.mobileCta {
+  align-self: flex-start;
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+}
+
+/* Namizni prikaz: povezave in CTA desno, hamburger in plošča skrita. */
+@media (min-width: 64rem) {
+  .header {
+    --bar-compact: 3.5rem;
+  }
+
+  .logoImage {
+    height: 3.5rem;
+  }
+
+  .stuck .logoImage {
+    height: 2.5rem;
+  }
+
+  .desktopNav {
+    display: block;
+  }
+
+  .desktopCta {
+    display: inline-flex;
+  }
+
+  .menuButton,
+  .panel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner,
+  .logoImage,
+  .link,
+  .link::after,
+  .cta,
+  .ctaArrow,
+  .bar,
+  .panel,
+  .mobileLink {
+    transition: none;
+  }
+
+  .cta:hover,
+  .cta:focus-visible,
+  .cta:hover .ctaArrow,
+  .cta:focus-visible .ctaArrow {
+    transform: none;
+  }
+}
+
+/* Zelo ozki telefoni: gumb »Pridi poleg« ostane v eni vrstici. */
+.cta {
+  white-space: nowrap;
+}
+
+@media (max-width: 22.5rem) {
+  .cta {
+    gap: 0.3rem;
+    padding: 0.6rem 0.7rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+  }
 }

@@ -1,6 +1,8 @@
 # Klub mariborskih študentov (KMŠ) – spletna stran
 
-Spletna stran študentske organizacije Klub mariborskih študentov iz Maribora. Projekt je v zgodnji fazi (spletna stran v pripravi).
+Spletna stran študentske organizacije Klub mariborskih študentov iz Maribora. Vse strani so narejene
+(domov, dogodki, projekti, novice, članstvo, o nas, kontakt); stanje, vsebina za potrditev in
+naslednji koraki so v [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md).
 
 ## Tehnologije
 
@@ -39,13 +41,14 @@ src/
 ├── app/            # poti (App Router): /, /dogodki, /projekti, /novice,
 │                   #   /clanstvo, /o-nas, /kontakt + [slug] za dogodke, projekte, novice
 ├── components/     # ponovno uporabne komponente (layout, ui, home, events, projects, news, team, membership)
-├── data/           # lokalni VZORČNI podatki (placeholderji, ne prava vsebina)
-├── lib/            # content.ts (dostop do vsebine), formatDate.ts
+├── data/           # lokalni podatki (dogodki, projekti, novice, ekipa …); kar še ni preverjeno, je označeno
+├── lib/            # content.ts (dostop do vsebine), formatDate.ts, eventStatus.ts
 └── types/          # TypeScript tipi vsebine
 ```
 
 Strani in komponente berejo vsebino samo prek `src/lib/content.ts`, zato bo
 zamenjava lokalnih podatkov s Sanity CMS omejena na to datoteko.
-Vsa trenutna vsebina je vzorčna in označena kot placeholder.
+Vsebina je povzeta po uradni strani https://www.klub-kms.si/ (viri so v komentarjih podatkovnih datotek).
+Domača stran ima nekaj vzorčnih ugodnosti članstva (glej docs/NEXT_STEPS.md).
 
 Za uvoze je nastavljen alias `@/*` → `src/*`.

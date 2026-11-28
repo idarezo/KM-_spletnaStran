@@ -1,0 +1,141 @@
+/*
+ * Vrstica novice (temno ozadje): datum | naslov + opis | puščica.
+ * Hover/fokus: ozadje preide v KMŠ rdečo, besedila postanejo bela, puščica se
+ * premakne navzgor in desno, naslov se zamakne za nekaj pikslov (250–350 ms).
+ */
+.item {
+  display: flex;
+  flex: 1;
+  border-bottom: 1px solid #2c2c2c;
+}
+
+.row {
+  --text: #fff;
+  --muted: #b0b0b0;
+
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(1rem, 2vw, 2rem);
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 3vw, 3rem);
+  background-color: transparent;
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.row:hover,
+.row:focus-visible {
+  --muted: #fff;
+
+  background-color: var(--color-row-hover);
+}
+
+.row:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+
+.date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Oznaka vzorčne vsebine (ne gre za pravo novico). */
+.demo {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid currentColor;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
+.body {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.title {
+  font-size: clamp(1.2rem, 2vw, 1.9rem);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.row:hover .title,
+.row:focus-visible .title {
+  transform: translateX(6px);
+}
+
+.description {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arrow {
+  justify-self: end;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.row:hover .arrow,
+.row:focus-visible .arrow {
+  transform: translate(3px, -3px);
+}
+
+/* Mobilno: datum nad naslovom, puščica desno. */
+@media (max-width: 767px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "date date"
+      "body arrow";
+    row-gap: 0.6rem;
+  }
+
+  .date {
+    grid-area: date;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .body {
+    grid-area: body;
+  }
+
+  .arrow {
+    grid-area: arrow;
+    align-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .date,
+  .title,
+  .description,
+  .arrow {
+    transition: none;
+  }
+
+  .row:hover .title,
+  .row:focus-visible .title,
+  .row:hover .arrow,
+  .row:focus-visible .arrow {
+    transform: none;
+  }
+}

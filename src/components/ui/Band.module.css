@@ -1,0 +1,29 @@
+.band {
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding: clamp(2.5rem, 6vw, 5rem) var(--page-gutter);
+}
+
+/* Manjši zgornji odmik (takoj za hero). */
+.tight {
+  padding-top: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.cream {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.dark {
+  background: #141414;
+  color: var(--color-white);
+}
+
+.white {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.red {
+  background: var(--color-burgundy);
+  color: var(--color-white);
+}

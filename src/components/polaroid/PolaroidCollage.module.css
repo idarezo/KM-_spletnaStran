@@ -1,0 +1,20 @@
+/*
+ * Kolaž pokriva celotno Hero površino (starš ima position: relative).
+ * clip-path reže samo levo in desno (brez vodoravnega drsnika). Zgoraj in spodaj je
+ * prosto: fotografije segajo v rdečo glavo in visijo čez spodnji rob, nikjer niso
+ * odsekane (zgoraj jih omejuje le rob strani).
+ */
+.collage {
+  --unit: clamp(9rem, 14vw, 20rem); /* osnovna širina kartice */
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  clip-path: inset(-100vh 0 -20rem 0);
+}
+
+@media (max-width: 767px) {
+  .collage {
+    --unit: clamp(8rem, 36vw, 12rem);
+  }
+}

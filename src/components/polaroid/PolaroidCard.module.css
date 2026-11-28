@@ -1,0 +1,67 @@
+/*
+ * Položaj (--left, --top) in velikost (--scale) nastavi komponenta,
+ * osnovno enoto velikosti (--unit) pa kolaž.
+ * Kartice ne sprejemajo dogodkov miške (brez hoverja).
+ */
+.card {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: calc(var(--unit) * var(--scale));
+  padding: 0.4rem;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.frame {
+  padding: 0.5rem 0.5rem 0;
+  background: #fff;
+  color: #333;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #ddd;
+}
+
+.image {
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Debelejši spodnji rob Polaroida. */
+.caption {
+  min-height: 2.2rem;
+  padding: 0.45rem 0 0.35rem;
+  overflow: hidden;
+  font-size: 0.75rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .card {
+    left: var(--m-left);
+    top: var(--m-top);
+    padding: 0.3rem;
+  }
+
+  /* Mobilno je manj kartic (9). */
+  .mobileHidden {
+    display: none;
+  }
+
+  .frame {
+    padding: 0.35rem 0.35rem 0;
+  }
+
+  .caption {
+    min-height: 1.7rem;
+    padding-top: 0.3rem;
+    font-size: 0.65rem;
+  }
+}

@@ -1,0 +1,13 @@
+/* Seznam je čez celotno širino: negativni odmik izniči notranji odmik razdelka. */
+.list {
+  margin: clamp(1.5rem, 4vw, 3.25rem) calc(-1 * var(--page-gutter)) 0;
+  border-top: 1px solid rgba(24, 24, 24, 0.2);
+  list-style: none;
+}
+
+.empty {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding-block: 2rem;
+  border-top: 1px solid rgba(24, 24, 24, 0.2);
+  color: #4a4a4a;
+}

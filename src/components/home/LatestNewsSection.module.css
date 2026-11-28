@@ -1,0 +1,116 @@
+/*
+ * Razdeljen zaslon čez celotno širino (negativni odmiki izničijo odmik <main>):
+ * levo bordo stran (#750E1C) z vsebino na sredini, desno zelo temna (#141414). Mobilno sta zloženi
+ * ena pod drugo (najprej naslov, nato seznam).
+ */
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: calc(-1 * var(--page-gutter));
+}
+
+.left {
+  /* Ročni zapisek se meri glede na širino tega stolpca (enote cqw). */
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--page-gutter);
+  background: var(--color-burgundy);
+  color: var(--color-white);
+  text-align: center;
+  /* Barve ročnega zapiska na temni podlagi (glej NewsHandNote.module.css). */
+  --note-muted: #e6d3d5;
+  --note-strike: var(--color-white);
+  --note-accent: var(--color-yellow);
+}
+
+.heading {
+  font-size: clamp(2.5rem, 5.6vw, 6.5rem);
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.intro {
+  max-width: 28rem;
+  margin-top: 1.5rem;
+  color: var(--color-cream);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.demoNote {
+  margin-top: 0.75rem;
+  color: var(--color-cream);
+  font-size: 0.85rem;
+}
+
+.all {
+  display: inline-block;
+  margin-top: 1.75rem;
+  color: var(--color-white);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-transform: uppercase;
+  text-underline-offset: 0.3em;
+  transition: color 0.25s ease;
+}
+
+.all:hover {
+  color: var(--color-yellow);
+}
+
+.all:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 4px;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  background: #141414;
+  color: #fff;
+}
+
+.list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  list-style: none;
+}
+
+.empty {
+  padding: clamp(2rem, 5vw, 4rem) var(--page-gutter);
+  color: #b0b0b0;
+}
+
+/* Tablica in namizje: dve enako široki koloni, višina vsaj toliko kot levi stolpec. */
+@media (min-width: 768px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: clamp(26rem, 40vw, 40rem);
+  }
+
+  .right {
+    justify-content: center;
+  }
+}
+
+/* Namizje: levi stolpec 30 %, seznam novic 70 %. */
+@media (min-width: 1024px) {
+  .section {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .all {
+    transition: none;
+  }
+}

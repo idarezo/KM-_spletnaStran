@@ -1,0 +1,114 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  /* Na ozkih zaslonih polaroid ni prevelik; na široki mreži zapolni stolpec. */
+  width: 100%;
+  max-width: 18rem;
+  margin-inline: auto;
+}
+
+/* Polaroid okvir: bela obroba, debelejši spodnji rob, subtilen nagib. */
+.polaroid {
+  padding: 0.7rem 0.7rem 2.6rem;
+  background: var(--color-white);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.14),
+    0 6px 14px rgba(0, 0, 0, 0.12);
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover in tipkovnični fokus: rahel dvig, skoraj poravnano, močnejša senca. */
+.card:hover .polaroid,
+.card:focus-within .polaroid {
+  transform: translateY(-6px) rotate(calc(var(--tilt, 0deg) * 0.15));
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.16),
+    0 14px 28px rgba(0, 0, 0, 0.2);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #ddd;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-ink);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.yellow {
+  background: var(--color-yellow);
+}
+
+.primary {
+  background: var(--color-primary);
+}
+
+/* Besedilo tik pod okvirjem (ne znotraj fotografije). */
+.text {
+  margin-top: 1.1rem;
+  text-align: center;
+}
+
+.name {
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.role {
+  margin-top: 0.3rem;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.email {
+  display: inline-block;
+  margin-top: 0.45rem;
+  color: var(--color-burgundy);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease;
+}
+
+.email:hover {
+  color: var(--color-primary);
+}
+
+.email:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid,
+  .email {
+    transition: none;
+  }
+
+  .card:hover .polaroid,
+  .card:focus-within .polaroid {
+    transform: rotate(var(--tilt, 0deg));
+  }
+}

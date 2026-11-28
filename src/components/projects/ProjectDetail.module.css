@@ -1,0 +1,63 @@
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #ddd;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.body {
+  max-width: 40rem;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.paragraph {
+  margin-bottom: 1.1rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.link {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.link:hover {
+  color: var(--color-burgundy);
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+.body p:last-child {
+  margin-top: 1rem;
+}
+
+.othersHeading {
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.others {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+  list-style: none;
+}

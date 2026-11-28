@@ -1,0 +1,173 @@
+/*
+ * Hero je čez celotno širino ekrana: negativni odmiki izničijo odmik <main>
+ * (brez 100vw, zato ni vodoravnega drsnika). Celotna burgundska površina
+ * je ozadje kolaža; v ospredju je besedilo levo in post-iti desno.
+ */
+.hero {
+  --hero-bg: var(--color-burgundy); /* burgundska */
+  /* Barvi post-itov. */
+  --postit-yellow: #ffe45c;
+  /* KMŠ rdeča: barva črk »ČUJ TI,« in nalepke »PRIDI POLEG!«. */
+  /* Koliko lahko fotografije visijo pod Hero (in koliko prostora ostane do naslednje sekcije). */
+  --hero-overhang: clamp(3rem, 6vw, 7rem);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 34rem;
+  /* Spodnji odmik naredi prostor za fotografije, ki visijo čez spodnji rob. */
+  margin: calc(-1 * var(--page-padding-block)) calc(-1 * var(--page-gutter)) var(--hero-overhang);
+  padding: 2rem var(--page-gutter);
+  /*
+   * Levo/desno se reže (brez vodoravnega drsnika), navzdol pa je prosto,
+   * da fotografije segajo čez rob. Zgornji rob reže kolaž sam (clip-path).
+   */
+  overflow-x: clip;
+  overflow-y: visible;
+  background: var(--hero-bg);
+  color: #fff;
+}
+
+/*
+ * Diagonalni gradient čez kolaž (nad fotografijami, pod besedilom): zgoraj levo
+ * siv s 55 % neprosojnosti, proti spodnjemu desnemu kotu popolnoma prosoren, zato
+ * fotografije tam obdržijo naravne barve. Maska ob spodnjem robu postopno izniči plast, da
+ * se na robu Hero ne vidi meje do fotografij, ki visijo čez rob.
+ */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: linear-gradient(135deg, rgba(70, 65, 75, 0.55) 0%, rgba(70, 65, 75, 0) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+  pointer-events: none;
+}
+
+/*
+ * Burgundska podlaga se nadaljuje pod Hero (v prostor za viseče fotografije),
+ * vse do naslednje sekcije. Je pod kolažem (z-index: -1), zato se kolaž ne spremeni.
+ */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: var(--hero-overhang);
+  background: var(--hero-bg);
+}
+
+/* Vsebina je vedno nad fotografijami: mobilno besedilo nad post-iti. */
+.content {
+  position: relative;
+  z-index: 100;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.text {
+  /* isolation: sij (::before) je pod besedilom, a nad kolažem. */
+  position: relative;
+  isolation: isolate;
+  max-width: 40rem;
+  text-align: left;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+
+/*
+ * Mehek burgundski sij samo za naslovom in podnaslovom: najmočnejši za besedilom,
+ * proti robovom se izniči do popolne prosojnosti (closest-side), zato ni vidnih
+ * mej ali pravokotnika. Ne prestreza dogodkov miške.
+ */
+.text::before {
+  content: "";
+  position: absolute;
+  inset: -3.5rem -3rem;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgba(117, 14, 28, 0.35) 0%,
+    rgba(117, 14, 28, 0.28) 35%,
+    rgba(117, 14, 28, 0.12) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Post-iti: rahlo zasukani, brez odziva na miško. */
+.postits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+}
+
+.postit {
+  --tilt: -3deg;
+
+  width: min(100%, 10.5rem);
+  aspect-ratio: 1 / 1;
+  background: var(--postit-yellow);
+  color: #2a1a00;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  transform: rotate(var(--tilt));
+}
+
+.postit:nth-child(2) {
+  --tilt: 4deg;
+
+  background: var(--color-burgundy);
+  color: #fff;
+}
+
+.postitLink {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 1rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.postitLink:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.arrow {
+  align-self: flex-end;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    min-height: clamp(32rem, 34vw, 44rem);
+    padding-block: 3rem;
+  }
+
+  .content {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  /* Na desni: post-iti naloženi navpično, drugi rahlo premaknjen in prekrit. */
+  .postits {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .postit {
+    width: 11.5rem;
+  }
+
+  .postit:nth-child(2) {
+    margin-top: -1rem;
+    margin-left: 4rem;
+  }
+}

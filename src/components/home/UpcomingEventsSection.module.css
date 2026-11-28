@@ -1,0 +1,94 @@
+/*
+ * Razdelek dogodkov: kremno ozadje (#F4F0E9) čez celotno širino (negativni
+ * odmiki izničijo odmik <main>), znotraj pa odmik --page-gutter.
+ */
+.section {
+  /* Nagib meje med rdečo (Hero) in kremno barvo: desna stran je višje, kot nagib Polaroida. */
+  --slant-max: 5deg;
+  /* Trenutni nagib: ob drsenju ga SlantedBand zmanjšuje do 0 (meja se zravna). */
+  --slant: var(--slant-max);
+  /* Višinska razlika meje pri največjem nagibu; določa stalen odmik vsebine (brez premikov postavitve). */
+  --slant-rise: calc(100vw * tan(var(--slant-max)));
+  /* Odmik meje vzdolž gradienta (pravokotno na mejo) pri trenutnem nagibu. */
+  /* max(...) = absolutna vrednost: pri negativnem nagibu se gradient meri od nasprotnega kota. */
+  --slant-offset: max(calc(100vw * sin(var(--slant))), calc(-100vw * sin(var(--slant))));
+
+  margin-inline: calc(-1 * var(--page-gutter));
+  /* Vsebina se začne pod poševno mejo, da je ne prekrije rdeča podlaga. */
+  /* Spodaj brez odmika: seznam se konča s črto, takoj za njim sledijo novice. */
+  padding: calc(clamp(1.5rem, 3vw, 2.5rem) + var(--slant-rise)) var(--page-gutter) 0;
+  background: #f4f0e9; /* rezerva za brskalnike brez tan()/sin() */
+  /* Zgoraj burgundska (kot Hero, var(--color-burgundy)), pod poševno črto kremna #F4F0E9. */
+  background: linear-gradient(
+    calc(180deg - var(--slant)),
+    var(--color-burgundy) calc(var(--slant-offset) - 0.5px),
+    #f4f0e9 calc(var(--slant-offset) + 0.5px)
+  );
+  color: #181818;
+}
+
+/* Naslov levo, povezava »Vsi dogodki« desno na dnu vrstice (na ozkih zaslonih pod naslovom). */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.heading {
+  /* Manjši naslov, da se cel »KAJ DOGAJA?« udobno prilega zaslonu. */
+  font-size: clamp(2.25rem, 6.5vw, 5.75rem);
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  margin-top: 1rem;
+  color: #4a4a4a;
+  font-size: 1.15rem;
+}
+
+/* Izbor preteklih dogodkov: jasna oznaka, da ne gre za prihajajoče. */
+.pastIntro {
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.pastLabel {
+  color: var(--color-burgundy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pastText {
+  max-width: 36rem;
+  margin-top: 0.4rem;
+  color: #4a4a4a;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.follow {
+  margin-top: 1.75rem;
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.allLink {
+  color: #181818;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.allLink:hover {
+  color: var(--color-burgundy);
+}
+
+.allLink:focus-visible {
+  outline: 3px solid #181818;
+  outline-offset: 4px;
+}

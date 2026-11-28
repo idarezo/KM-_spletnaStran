@@ -1,0 +1,80 @@
+/*
+ * Polje nalepk (starš ima position: relative in razmerje 5:4). Položaji in velikosti so v %,
+ * zato se vse prilagodi širini polja. Polje ne sprejema klikov; nalepke ob hoverju reagirajo.
+ */
+.wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sticker {
+  position: absolute;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.inner {
+  width: 100%;
+  cursor: default;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/*
+ * Razpored: ploščica zgoraj desno, spodaj v vrsti smiley, zvezdica in strela (nalepke se ne dotikajo).
+ * Polje ima razmerje 2:1 (namizno) oziroma 5:4 (mobilno).
+ */
+.tag {
+  top: -2%;
+  right: 12%;
+  width: 48%;
+}
+
+/* Spodnja vrsta: smiley levo, zvezdica na sredini, strela desno. */
+.smiley {
+  top: 50%;
+  left: 2%;
+  width: 15%;
+}
+
+.star {
+  top: 68%;
+  left: 43%;
+  width: 14%;
+}
+
+.bolt {
+  top: 58%;
+  right: 6%;
+  width: 10%;
+}
+
+/* Mobilno (polje 5:4): večje nalepke, da ostanejo čitljive. */
+@media (max-width: 55.99rem) {
+  .tag {
+    top: 2%;
+    width: 72%;
+  }
+
+  .smiley {
+    top: 56%;
+    width: 24%;
+  }
+
+  .star {
+    top: 60%;
+    left: 38%;
+    width: 22%;
+  }
+
+  .bolt {
+    top: 58%;
+    width: 16%;
+  }
+}

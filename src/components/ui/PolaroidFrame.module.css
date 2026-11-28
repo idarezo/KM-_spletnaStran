@@ -1,0 +1,28 @@
+.frame {
+  margin: 0;
+  padding: 0.75rem 0.75rem 0;
+  background: var(--color-white);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.2),
+    0 8px 16px rgba(0, 0, 0, 0.18),
+    0 22px 40px rgba(0, 0, 0, 0.22);
+  transform: rotate(var(--tilt, -3deg));
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #ddd;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.caption {
+  padding: 0.7rem 0 0.9rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}

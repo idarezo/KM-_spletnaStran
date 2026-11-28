@@ -1,0 +1,31 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem);
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  /* Vzorec ponavljajoč na 4 ploščice: 7+5, 5+7; vsaka druga je spuščena (asimetrija). */
+  .cell0 {
+    grid-column: 1 / span 7;
+  }
+
+  .cell1 {
+    grid-column: 8 / span 5;
+    margin-top: clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .cell2 {
+    grid-column: 1 / span 5;
+  }
+
+  .cell3 {
+    grid-column: 6 / span 7;
+    margin-top: clamp(0.75rem, 2vw, 1.5rem);
+  }
+}

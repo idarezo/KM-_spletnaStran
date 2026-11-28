@@ -1,0 +1,18 @@
+.retry {
+  padding: 0.9rem 1.4rem;
+  border: 0;
+  border-radius: 2px;
+  background: var(--color-burgundy);
+  box-shadow: 4px 4px 0 var(--color-primary);
+  color: var(--color-white);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.retry:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+}

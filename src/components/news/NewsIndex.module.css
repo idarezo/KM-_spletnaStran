@@ -1,0 +1,19 @@
+.heading {
+  margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Seznam čez celotno širino temnega pasu (izniči notranji odmik). */
+.list {
+  margin: clamp(1rem, 2.5vw, 1.75rem) calc(-1 * var(--page-gutter)) 0;
+  border-top: 1px solid #2c2c2c;
+  list-style: none;
+}
+
+.empty {
+  margin-top: 1.5rem;
+  color: #b0b0b0;
+}

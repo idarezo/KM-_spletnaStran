@@ -1,0 +1,86 @@
+/* Rokopisni zapisek z ročno narisano puščico; risanje se zažene enkrat ob vstopu v vidno polje. */
+.note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  line-height: 1;
+  user-select: none;
+}
+
+.red {
+  color: var(--color-primary);
+}
+
+.ink {
+  color: var(--color-ink);
+}
+
+.white {
+  color: var(--color-white);
+}
+
+.text {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.arrow {
+  width: clamp(3.5rem, 7vw, 6rem);
+  height: auto;
+  overflow: visible;
+}
+
+.arrowDown {
+  width: clamp(1.75rem, 3vw, 2.5rem);
+  height: auto;
+  overflow: visible;
+}
+
+.arrow path,
+.arrowDown path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.note[data-visible="true"] .text {
+  opacity: 1;
+}
+
+.note[data-visible="true"] .arrow path:first-child,
+.note[data-visible="true"] .arrowDown path:first-child {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.4s ease 0.3s,
+    opacity 0s linear 0.3s;
+}
+
+.note[data-visible="true"] .arrow path:last-child,
+.note[data-visible="true"] .arrowDown path:last-child {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.2s ease 0.65s,
+    opacity 0s linear 0.65s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text {
+    opacity: 1;
+    transition: none;
+  }
+
+  .arrow path,
+  .arrowDown path {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}

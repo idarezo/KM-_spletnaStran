@@ -1,18 +1,31 @@
-import Link from "next/link";
-import { PlaceholderNote } from "@/components/ui/PlaceholderNote";
-import { Section } from "@/components/ui/Section";
+import { HandwrittenNote } from "@/components/ui/HandwrittenNote";
+import { Reveal } from "@/components/ui/Reveal";
+import { IdeaCta } from "./IdeaCta";
+import styles from "./ParticipationSection.module.css";
 
+/**
+ * Rdeč pas (#EB1C38) z vabilom k oddaji idej. Povezava vodi na /kontakt (obrazca za oddajo idej
+ * še ni, zato ga ne simuliramo).
+ */
 export function ParticipationSection() {
   return (
-    <Section id="sodeluj" title="Sodeluj in predlagaj idejo">
-      <p>
-        Imaš idejo za dogodek ali projekt ali bi rad sodeloval pri delu kluba?
-        Javi se nam.
-      </p>
-      <p>
-        <Link href="/kontakt">Kontaktiraj nas</Link>
-      </p>
-      <PlaceholderNote text="Začasno besedilo; obrazec za oddajo idej še ni pripravljen" />
-    </Section>
+    <section id="sodeluj" aria-labelledby="ideas-heading" className={styles.section}>
+      <div className={styles.text}>
+        <Reveal y={32}>
+          <h2 id="ideas-heading" className={styles.heading}>
+            Maš idejo? Nea je šparat!
+          </h2>
+          <p className={styles.lead}>
+            Koncert, delavnica, projekt ali nekaj čisto novega? Povej nam, kaj bi rad ustvaril v
+            Mariboru.
+          </p>
+        </Reveal>
+      </div>
+
+      <div className={styles.cta}>
+        <HandwrittenNote text="čakamo te!" arrow="down" tone="white" tilt={-4} />
+        <IdeaCta label="Povej nam!" href="/kontakt" />
+      </div>
+    </section>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PlaceholderNote } from "@/components/ui/PlaceholderNote";
+import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { getProjectBySlug, getProjects } from "@/lib/content";
 
 export async function generateStaticParams() {
@@ -12,7 +11,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/projekti/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
-  return { title: project?.title ?? "Projekt" };
+  return {
+    title: project?.title ?? "Projekt",
+    description: project?.summary,
+  };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projekti/[slug]">) {
@@ -20,14 +22,7 @@ export default async function ProjectPage({ params }: PageProps<"/projekti/[slug
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
 
-  return (
-    <article>
-      <h1>{project.title}</h1>
-      <p>{project.description}</p>
-      <PlaceholderNote show={project.isPlaceholder} />
-      <p>
-        <Link href="/projekti">← Vsi projekti</Link>
-      </p>
-    </article>
-  );
+  const others = (await getProjects()).filter((item) => item.slug !== project.slug).slice(0, 3);
+
+  return <ProjectDetail project={project} others={others} />;
 }

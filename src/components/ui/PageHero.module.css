@@ -1,0 +1,152 @@
+/* Hero notranjih strani: čez celotno širino, začne se tik pod glavo (izniči odmik <main>). */
+.hero {
+  margin: calc(-1 * var(--page-padding-block)) calc(-1 * var(--page-gutter)) 0;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--page-gutter) clamp(2rem, 4.5vw, 3.5rem);
+  /* Zamaknjen odmev naslova ne sme povzročiti vodoravnega drsnika. */
+  overflow-x: clip;
+}
+
+/* Manjši spodnji odmik (hero takoj nad filtri). */
+.compact {
+  padding-bottom: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.cream {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.dark {
+  background: #141414;
+  color: var(--color-white);
+}
+
+.red {
+  background: var(--color-burgundy);
+  color: var(--color-white);
+}
+
+.title {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 8.2vw, 7.5rem);
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* Ovoj naslova: odmev leži za naslovom, a nad ozadjem heroja (isolation). */
+.titleWrap {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Odmev naslova v slogu plakata: isto besedilo v nežni barvi, zamaknjeno desno in navzgor. */
+.echo {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: block;
+  color: var(--color-primary);
+  font-weight: 700;
+  opacity: 0.18;
+  pointer-events: none;
+  user-select: none;
+  transform: translate(0.3em, -0.4em);
+  animation: echo-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards;
+}
+
+.echoWord {
+  display: inline-block;
+}
+
+.dark .echo,
+.red .echo {
+  color: var(--color-white);
+}
+
+@keyframes echo-in {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .echo {
+    animation: none;
+  }
+}
+
+.lead {
+  max-width: 38rem;
+  margin-top: clamp(1rem, 2vw, 1.75rem);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.cream .lead {
+  color: var(--color-muted);
+}
+
+.extra {
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+/*
+ * Hero z okrasnimi nalepkami: besedilo levo, nalepke desno pod naslovom (na ozkih zaslonih pod
+ * besedilom). overflow: hidden prepreči vodoravni drsnik zaradi vstopne animacije nalepk.
+ */
+.hasDecoration {
+  overflow: hidden;
+  /* Nalepke so že del višine; spodaj ni potreben velik odmik. */
+  padding-bottom: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.lower {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.decoration {
+  position: relative;
+  width: min(100%, 24rem);
+  aspect-ratio: 5 / 4;
+  margin-inline: auto;
+}
+
+@media (min-width: 56rem) {
+  /*
+   * Kompaktna kompozicija: besedilo in nalepke sta v omejenem bloku, poravnanem k levi
+   * (ne razvlečena čez celotno širino), z zmernim razmikom med stolpcema.
+   */
+  .lower {
+    grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+    justify-content: start;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+  }
+
+  /* Opis in zapisek tik pod naslovom (ne na dnu visokega stolpca z nalepkami). */
+  .lower > :first-child {
+    margin-top: calc(-1 * clamp(0.5rem, 1.5vw, 1.25rem));
+  }
+
+  /* Polje nalepk zapolni preostalo širino (do omejitve), nižje in širše kot v mobilni različici. */
+  .decoration {
+    width: 100%;
+    max-width: 56rem;
+    aspect-ratio: 2 / 1;
+    margin-inline: 0;
+  }
+}
+
+/* Telefon: naslovi se lomijo v več vrstic, zato je odmev le rahlo zamaknjen (kot senca). */
+@media (max-width: 40rem) {
+  .echo {
+    opacity: 0.22;
+    transform: translate(0.09em, -0.11em);
+  }
+}

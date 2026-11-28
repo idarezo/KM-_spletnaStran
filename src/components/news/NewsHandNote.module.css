@@ -1,0 +1,191 @@
+/*
+ * Rokopisni zapisek: prečrtan »Nič novega.«, rdeč »Čuj, si že slišal?« in puščica v desno.
+ * Povečan (približno +50–60 %), velikosti so odzivne (clamp), da se prilegajo tudi
+ * ožjemu levemu stolpcu na tablici in mobilnem. Rahlo nagnjen, lahkoten.
+ * Zaporedje (ko je v vidnem polju, data-visible="true"): »Nič novega.« → prečrtanje →
+ * »Čuj, si že slišal?« → puščica (steblo, nato konica). Vsak del se pokaže enkrat.
+ */
+.note {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-template-areas:
+    "crossed crossed crossed"
+    "swoosh hint arrow";
+  align-items: center;
+  justify-content: start;
+  column-gap: clamp(0.5rem, 3cqw, 0.9rem);
+  row-gap: 0.35rem;
+  /* Več prostora nad zapiskom in pred povezavo »Vse novice«. */
+  margin-block: clamp(2rem, 4vw, 3.25rem) clamp(0.5rem, 1.5vw, 1rem);
+  transform: rotate(-2deg);
+  transform-origin: left center;
+  user-select: none;
+}
+
+/* »Nič novega.«: jasno berljivo, a manj izrazito (temno siva). */
+.crossed {
+  position: relative;
+  display: inline-block;
+  grid-area: crossed;
+  justify-self: start;
+  color: var(--note-muted, #4a4a4a);
+  font-size: clamp(1.4rem, 8cqw, 2.7rem);
+  line-height: 1;
+}
+
+.crossedText {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+/*
+ * Prečrtanje čez celotno besedilo (od roba do roba, malo čez), narisano z leve proti desni
+ * (stroke-dashoffset). Debelina je v enotah risbe, zato raste skupaj z velikostjo besedila.
+ */
+.strike {
+  position: absolute;
+  top: 36%;
+  left: -4%;
+  width: 108%;
+  height: 32%;
+  overflow: visible;
+}
+
+.strikePath {
+  fill: none;
+  stroke: var(--note-strike, #181818);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+/* »Čuj, si že slišal?«: najbolj opazen del (rdeča, večja pisava). */
+.hint {
+  grid-area: hint;
+  color: var(--note-accent, var(--color-primary));
+  font-size: clamp(1.15rem, 7cqw, 2.4rem);
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease 0.7s;
+}
+
+.arrow {
+  grid-area: arrow;
+  width: clamp(2.5rem, 20cqw, 8.8rem);
+  height: auto;
+  overflow: visible;
+}
+
+/* Zavita puščica: začne se pod prečrtanim besedilom in se ovije k rdeči frazi. */
+.swoosh {
+  grid-area: swoosh;
+  width: clamp(1.75rem, 11cqw, 4.75rem);
+  height: auto;
+  overflow: visible;
+}
+
+.swooshShaft,
+.swooshHead,
+.arrowShaft,
+.arrowHead {
+  fill: none;
+  stroke: var(--note-accent, var(--color-primary));
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+/* Prikaz (enkrat): zaporedje z zamiki. Neprosojnost preklopi ob začetku risanja, da se ne vidi pika. */
+.note[data-visible="true"] .crossedText {
+  opacity: 1;
+  transform: none;
+}
+
+.note[data-visible="true"] .strikePath {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.3s ease 0.35s,
+    opacity 0s linear 0.35s;
+}
+
+.note[data-visible="true"] .swooshShaft {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.3s ease 0.7s,
+    opacity 0s linear 0.7s;
+}
+
+.note[data-visible="true"] .swooshHead {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.15s ease 1s,
+    opacity 0s linear 1s;
+}
+
+.note[data-visible="true"] .hint {
+  opacity: 1;
+  transition-delay: 1.05s;
+}
+
+.note[data-visible="true"] .arrowShaft {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.4s ease 1.35s,
+    opacity 0s linear 1.35s;
+}
+
+.note[data-visible="true"] .arrowHead {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 0.2s ease 1.7s,
+    opacity 0s linear 1.7s;
+}
+
+/* Najožji zasloni: manjše puščice, da se vse prilega v vrstico. */
+@media (max-width: 479px) {
+  .note {
+    column-gap: 0.6rem;
+  }
+
+  .swoosh {
+    width: 2.25rem;
+  }
+
+  .arrow {
+    width: 3.5rem;
+  }
+}
+
+/* Zmanjšano gibanje: takoj končni videz, brez animacije. */
+@media (prefers-reduced-motion: reduce) {
+  .crossedText,
+  .hint {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .strikePath,
+  .swooshShaft,
+  .swooshHead,
+  .arrowShaft,
+  .arrowHead {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}

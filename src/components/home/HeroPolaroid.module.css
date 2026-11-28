@@ -1,0 +1,260 @@
+/*
+ * Alternativna različica Hero: naslov v veliki pokončni Polaroid kartici nad
+ * kolažem. Hero je čez celotno širino (negativni odmiki izničijo odmik <main>);
+ * brez zatemnitev kolaža, saj ima besedilo trdno belo podlago.
+ */
+.hero {
+  --hero-bg: var(--color-burgundy); /* burgundska */
+  --ink: #181818;
+  /* Širina kartice (višina je 4/3 širine). */
+  --card-width: min(100%, 21rem);
+  /* Koliko lahko fotografije visijo pod Hero (in koliko prostora ostane do naslednje sekcije). */
+  --hero-overhang: clamp(3rem, 6vw, 7rem);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 34rem;
+  margin: calc(-1 * var(--page-padding-block)) calc(-1 * var(--page-gutter)) var(--hero-overhang);
+  padding: 2rem var(--page-gutter);
+  /* Levo/desno in zgoraj se reže (kartica in fotografije padejo od zgoraj), navzdol je prosto. */
+  overflow-x: clip;
+  clip-path: inset(-100vh 0 -20rem 0); /* zgoraj prosto: fotografije segajo v glavo in niso odsekane */
+  background: var(--hero-bg);
+  color: #fff;
+}
+
+/*
+ * Burgundska podlaga se nadaljuje pod Hero (v prostor za viseče fotografije),
+ * vse do naslednje sekcije. Je pod kolažem (z-index: -1), zato se kolaž ne spremeni.
+ */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: var(--hero-overhang);
+  background: var(--hero-bg);
+}
+
+/* Vsebina (kartica na sredini) je nad kolažem. */
+.content {
+  position: relative;
+  z-index: 100;
+  display: grid;
+}
+
+/* Mobilno na sredini; od tablice navzgor ob levem robu (glej media query). */
+.cardSlot {
+  justify-self: center;
+  width: var(--card-width);
+}
+
+/*
+ * Polaroid: pokončen (3:4), povsem neprosojen topel bel okvir z ozkim robom
+ * zgoraj in ob straneh ter debelejšim spodnjim robom (povezava). Zasukan za −3°,
+ * s plastno, mehko senco. Majhen polmer vogalov (ni UI panel).
+ * container-type: pisava naslova (cqw) se prilagaja širini kartice.
+ */
+.card {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 3 / 4;
+  padding: 1.1rem 1.1rem 0;
+  border-radius: 2px;
+  background: #fff; /* čisto bel zunanji okvir */
+  color: var(--ink);
+  text-align: left;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.2),
+    0 8px 16px rgba(0, 0, 0, 0.25),
+    0 28px 48px rgba(0, 0, 0, 0.35);
+  transform: rotate(-3deg);
+}
+
+/*
+ * Pravokotno »okno« za besedilo (kot slika na Polaroidu): rahlo kremno (#F4F0E9)
+ * in subtilno vtisnjeno, zato se loči od belega okvirja brez debelih robov.
+ * Naslov je zgoraj (malo praznine nad njim), opis na dnu okna.
+ */
+.window {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0.75rem 1rem 1rem;
+  background: #f4f0e9;
+  box-shadow:
+    inset 0 0 0 1px rgba(70, 50, 20, 0.06),
+    inset 0 2px 6px rgba(70, 50, 20, 0.1);
+}
+
+/*
+ * Naslov: velikosti so izpeljane iz širine okna (100cqw − okvir − odmik okna),
+ * zato se besedilo vedno prilega. »ČUJ TI,« je najmočnejši, »PRIDI POLEG!« je na rdeči nalepki.
+ */
+.title {
+  --text-width: calc(100cqw - 2rem);
+
+  font-size: inherit;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.lead {
+  display: block;
+  color: var(--color-primary);
+  font-size: calc(var(--text-width) / 4.3); /* malo manjši kot prej (/3.95) */
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+/* Približno 18 % večji kot prej (/13.4); prelomi se v dve vrstici, zato je bolj udaren. */
+.middle {
+  display: block;
+  margin-top: 0.3em;
+  color: var(--ink);
+  font-size: calc(var(--text-width) / 11.4);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.highlight {
+  display: inline-block;
+  margin-top: 0.5em;
+  padding: 0.08em 0.3em;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: calc(var(--text-width) / 13.4);
+  letter-spacing: -0.01em;
+  transform: rotate(-1.5deg);
+}
+
+.description {
+  margin-top: auto; /* opis je na dnu okna, naslov je kompakten zgoraj */
+  padding-top: 1rem;
+  color: #4a4a4a;
+  font-size: clamp(0.9rem, 4.2cqw, 1.1rem);
+  line-height: 1.5;
+}
+
+/*
+ * Spodnji (debelejši) rob = povezava »Včlani se ↗«. Celotno območje je klikljivo.
+ * Videz opombe na fotografiji: večji, nagnjen rdeč napis z valovito črto; ob hoverju
+ * postane skoraj črn, puščica se premakne navzgor in desno, pod besedilom se izriše rumen marker.
+ */
+.cta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 5rem;
+  margin-inline: -1.1rem;
+  padding-inline: 2rem;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* Večji, nagnjen napis (rotate + rahel skos) kot ročno napisana opomba na Polaroidu. */
+.ctaText {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: 1.85rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  transform: rotate(-3deg) skewX(-5deg);
+}
+
+/* Ročno narisana valovita črta pod napisom (vedno vidna). */
+.ctaText::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.4em;
+  left: 0;
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8' viewBox='0 0 20 8'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4' fill='none' stroke='%23EB1C38' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+    repeat-x left center;
+}
+
+/* Marker pod besedilom: pred hoverjem skrit (scaleX 0), ob hoverju se razpotegne z leve. */
+.ctaText::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0.05em;
+  left: 0;
+  z-index: -1;
+  height: 0.4em;
+  background: #ffe45c;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s ease;
+}
+
+.ctaArrow {
+  transition: transform 0.2s ease;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  color: var(--ink);
+}
+
+.cta:hover .ctaArrow,
+.cta:focus-visible .ctaArrow {
+  transform: translate(0.12em, -0.12em);
+}
+
+.cta:hover .ctaText::after,
+.cta:focus-visible .ctaText::after {
+  transform: scaleX(1);
+}
+
+.cta:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -6px;
+}
+
+/* Tablica: manjša kartica ob levem robu, desno ostane prostor za kolaž. */
+@media (min-width: 768px) {
+  .hero {
+    --card-width: min(100%, 22rem);
+
+    min-height: clamp(32rem, 34vw, 44rem);
+    padding-block: 3rem;
+  }
+
+  .cardSlot {
+    justify-self: start;
+    margin-left: clamp(0rem, 3vw, 2rem);
+  }
+}
+
+/* Namizni prikaz: večja kartica, levo od sredine. */
+@media (min-width: 1100px) {
+  .hero {
+    --card-width: min(100%, 25rem);
+  }
+
+  .cardSlot {
+    margin-left: clamp(1rem, 5vw, 6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .ctaArrow,
+  .ctaText::after {
+    transition: none;
+  }
+}

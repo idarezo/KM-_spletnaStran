@@ -16,17 +16,98 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-clash-grotesk), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 400;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  /*
+   * Burgundski pas na vrhu strani (višina glave) za prosojno glavo. Je del ozadja strani
+   * (se pomakne skupaj z vsebino), zato fotografije kolaža, ki segajo v glavo, niso odsekane.
+   */
+  background: linear-gradient(var(--color-burgundy), var(--color-burgundy)) top / 100% var(--header-height) no-repeat;
+}
+
+/*
+ * Oblikovni žetoni KMŠ (barve): ENO mesto za blagovno znamko. Vse komponente uporabljajo
+ * te spremenljivke; vrednosti se ne podvajajo po modulih. (Za JavaScript, npr. animacije
+ * barv v Motionu, je isti par vrednosti v src/lib/brand.ts.)
+ *
+ * Kontrasti (WCAG): bel tekst na primarni 4,42:1 (veliko besedilo ≥ 3:1 je v redu, majhno
+ * ne), bel na burgundski 11,44:1, primarna na kremni 3,89:1, burgundska na kremni 10,07:1.
+ * Zato je majhno besedilo v barvi znamke praviloma burgundsko, primarna pa velike površine,
+ * veliki naslovi in poudarki.
+ */
+:root {
+  --color-primary: #eb1c38; /* primarna KMŠ rdeča */
+  --color-burgundy: #750e1c; /* temna burgundska (glava, temni poudarki) */
+  /* Hover vrstic novic: nežna prosojna siva na temni podlagi. */
+  --color-row-hover: rgba(255, 255, 255, 0.09);
+  /* Hover vrstic dogodkov: svetlo siva, prosojna (na kremni da toplo svetlo sivo); besedila ostanejo temna. */
+  --color-event-hover: rgba(24, 24, 24, 0.09);
+  --color-cream: #f4f0e9;
+  --color-ink: #181818;
+  --color-muted: #4a4a4a;
+  /* Temna podlaga novičnika in noge (enaka, da se združita brez šiva). */
+  --color-footer: #141414;
+  --color-yellow: #ffe45a;
+  --color-white: #fff;
+}
+
+/* Vsebina zavzema celotno širino; --page-* določata notranji odmik strani. */
+:root {
+  --page-gutter: clamp(1rem, 4vw, 3rem);
+  --page-padding-block: 1rem;
+  /* Višina okvirja glave (glava je lepljiva); uporablja jo tudi rdeči pas za glavo spodaj. */
+  --header-height: 4.5rem;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-height: 5.5rem;
+  }
+}
+
+/* Povezava »Preskoči na vsebino«: vidna samo ob fokusu tipkovnice. */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  transform: translateY(-120%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* Atribut hidden mora vedno skriti element (tudi če ima modul svoj display). */
+[hidden] {
+  display: none !important;
+}
+
+/* Bold samo za naslove; vse ostalo je Regular. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+}
+
+strong,
+b {
+  font-weight: inherit;
 }
 
 main {
   flex: 1;
   width: 100%;
-  max-width: 60rem;
-  margin-inline: auto;
-  padding: 1rem;
+  /* Brez spodnjega odmika: pasovi (Band, CTA, novičnik) segajo do noge brez bele vrzeli. */
+  padding: var(--page-padding-block) var(--page-gutter) 0;
 }
 
 p + p,

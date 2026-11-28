@@ -1,0 +1,94 @@
+/* Bordo pas (#750E1C) čez celotno širino. */
+.section {
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding: clamp(3rem, 7vw, 6rem) var(--page-gutter);
+  background: var(--color-burgundy);
+  color: var(--color-white);
+}
+
+.heading {
+  max-width: 14ch;
+  font-size: clamp(2.25rem, 6vw, 5.25rem);
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  max-width: 36rem;
+  margin-top: 1rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  list-style: none;
+}
+
+/* Blok v slogu nalepke: barvna podlaga, rahel nagib, rdeča odmaknjena senca. */
+.card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  box-shadow: 6px 6px 0 var(--color-primary);
+  color: var(--color-ink);
+  transform: rotate(var(--tilt, 0deg));
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover {
+  box-shadow: 9px 9px 0 var(--color-primary);
+  transform: translateY(-4px) rotate(0deg);
+}
+
+.yellow {
+  background: var(--color-yellow);
+}
+
+.cream {
+  background: var(--color-cream);
+}
+
+.white {
+  background: var(--color-white);
+}
+
+.cardTitle {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.cardText {
+  color: var(--color-muted);
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.conditions {
+  max-width: 40rem;
+  margin: clamp(2rem, 5vw, 3rem) 0 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: rotate(var(--tilt, 0deg));
+  }
+}

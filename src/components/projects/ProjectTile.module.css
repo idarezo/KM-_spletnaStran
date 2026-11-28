@@ -1,0 +1,116 @@
+.tile {
+  display: block;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #ddd;
+}
+
+.wide {
+  aspect-ratio: 4 / 3;
+}
+
+.square {
+  aspect-ratio: 1 / 1;
+}
+
+.tall {
+  aspect-ratio: 4 / 5;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tile:hover .image,
+.tile:focus-visible .image {
+  transform: scale(1.05);
+}
+
+.sticker {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  transition: transform 0.3s ease;
+}
+
+.tile:hover .sticker,
+.tile:focus-visible .sticker {
+  transform: rotate(2deg) translateY(-2px);
+}
+
+.text {
+  display: block;
+  padding-top: 1rem;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease;
+}
+
+.tile:hover .title,
+.tile:focus-visible .title {
+  color: var(--color-primary);
+}
+
+.arrow {
+  flex: none;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
+}
+
+.tile:hover .arrow,
+.tile:focus-visible .arrow {
+  color: var(--color-primary);
+  transform: translate(3px, -3px);
+}
+
+.summary {
+  display: block;
+  max-width: 32rem;
+  margin-top: 0.6rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .sticker,
+  .title,
+  .arrow {
+    transition: none;
+  }
+
+  .tile:hover .image,
+  .tile:focus-visible .image,
+  .tile:hover .sticker,
+  .tile:focus-visible .sticker,
+  .tile:hover .arrow,
+  .tile:focus-visible .arrow {
+    transform: none;
+  }
+}
