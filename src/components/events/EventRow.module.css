@@ -25,30 +25,20 @@
   transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/*
- * Rdeča podlaga se ob hoverju/fokusu z vrha vrstice razteguje navzdol (scaleY 0 → 1).
- * Izhodišče je privzeto spodaj in se ob hoverju preklopi na vrh, zato se polje ob
- * odmiku skrči proti dnu: gibanje je vedno od zgoraj navzdol.
- */
+/* Siva podlaga se ob hoverju in fokusu samo mehko prikaže (brez premikov). */
 .row::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: var(--color-event-hover);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
-/*
- * Hover in fokus tipkovnice: svetlo siva podlaga se razteguje z vrha navzdol; besedila, dan in
- * ikona ostanejo temni/primarni (kontrast ostaja visok). Premik naslova in puščice je spodaj.
- */
 .row:hover::before,
 .row:has(> .overlay:focus-visible)::before {
-  transform: scaleY(1);
-  transform-origin: top;
+  opacity: 1;
 }
 
 .row:has(> .overlay:focus-visible) {
@@ -187,12 +177,6 @@
   text-transform: uppercase;
   text-wrap: balance;
   overflow-wrap: anywhere; /* dolgi naslovi se prelomijo, ne razbijejo postavitve */
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.row:hover .title,
-.row:has(> .overlay:focus-visible) .title {
-  transform: translateX(6px);
 }
 
 .details {
@@ -230,15 +214,6 @@
   height: 3.25rem;
   border: 1.5px solid currentColor;
   border-radius: 50%;
-}
-
-.arrow svg {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.row:hover .arrow svg,
-.row:has(> .overlay:focus-visible) .arrow svg {
-  transform: translate(3px, -3px);
 }
 
 /* Mobilno: kompakten zloženi prikaz: datum nad naslovom, opis in lokacija pod njim, puščica desno. */
@@ -301,17 +276,8 @@
   .year,
   .recurrence,
   .category,
-  .title,
   .description,
-  .location,
-  .arrow svg {
+  .location {
     transition: none;
-  }
-
-  .row:hover .title,
-  .row:has(> .overlay:focus-visible) .title,
-  .row:hover .arrow svg,
-  .row:has(> .overlay:focus-visible) .arrow svg {
-    transform: none;
   }
 }

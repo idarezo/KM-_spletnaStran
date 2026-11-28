@@ -15,7 +15,7 @@ interface EventRowProps {
  * Datum: velik dan (rdeč) z mesecem pod njim (pri preteklih še leto). Brez datuma: pri projektu
  * piše »Projekt« in pogostost (če je preverjena), sicer »Datum sledi«.
  * Celotna vrstica je klikljiva: na uradno stran (nov zavihek), če je znana,
- * sicer na podrobnosti dogodka. Hover in fokus imata enak videz (rdeče ozadje, bela besedila).
+ * sicer na podrobnosti dogodka. Hover in fokus imata enak videz (mehko sivo ozadje, brez premikov).
  *
  * EventRowLink je samo povezava (za filtrirane sezname, kjer ovojni <li> zagotovi filter);
  * EventRow je isto z ovojnim <li>.
