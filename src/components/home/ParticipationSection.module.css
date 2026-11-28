@@ -1,6 +1,5 @@
 /* Rdeč pas (#EB1C38) čez celotno širino. */
 .section {
-  position: relative;
   display: grid;
   gap: clamp(2rem, 5vw, 3rem);
   align-items: center;

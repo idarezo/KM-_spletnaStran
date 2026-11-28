@@ -3,7 +3,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { IdeaCta } from "./IdeaCta";
 import { DrawnStroke } from "@/components/ui/DrawnStroke";
 import { ideaRays, scribbleUnderline } from "./sectionStrokes";
-import { SlantedEdge } from "./SlantedEdge";
 import styles from "./ParticipationSection.module.css";
 
 /**
@@ -13,7 +12,6 @@ import styles from "./ParticipationSection.module.css";
 export function ParticipationSection() {
   return (
     <section id="sodeluj" aria-labelledby="ideas-heading" className={styles.section}>
-      <SlantedEdge color="var(--color-footer)" higher="right" offset={["start 95%", "start 40%"]} tiltPast={0.8} />
       <div className={styles.text}>
         <Reveal y={32}>
           <h2 id="ideas-heading" className={styles.heading}>
