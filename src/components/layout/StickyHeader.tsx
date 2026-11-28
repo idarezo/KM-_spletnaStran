@@ -12,8 +12,13 @@ function subscribe(onChange: () => void) {
 }
 
 const getStuck = () => window.scrollY > STUCK_THRESHOLD;
-/** Senca pod glavo se pokaže takoj, ko stran ni več na samem vrhu. */
-const getScrolled = () => window.scrollY > 0;
+/**
+ * Senca se pokaže šele, ko se burgundski pas na vrhu strani (višina --header-height, največ
+ * 5,5 rem = 88 px) v celoti pomakne za glavo, z nekaj rezerve, da ob vračanju na vrh izgine,
+ * preden se pas spet pokaže. Na enako obarvani podlagi bi senca delovala kot rob.
+ */
+const SHADOW_THRESHOLD = 120;
+const getScrolled = () => window.scrollY > SHADOW_THRESHOLD;
 const getServerSnapshot = () => false;
 
 /**

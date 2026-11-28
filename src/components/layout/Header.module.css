@@ -29,6 +29,7 @@
 }
 
 .inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -36,17 +37,30 @@
   height: var(--bar-height);
   padding-inline: var(--page-gutter);
   background-color: transparent;
-  /* Mehka rdeča senca (#EB1C38); na vrhu strani popolnoma prosojna. */
-  box-shadow: 0 10px 24px -6px rgba(235, 28, 56, 0);
   pointer-events: auto;
   transition:
-    height 0.25s ease,
-    background-color 0.25s ease,
-    box-shadow 0.3s ease;
+    height 0.4s ease-in-out,
+    background-color 0.4s ease-in-out;
 }
 
-.scrolled .inner {
+/*
+ * Mehka rdeča senca (#EB1C38) na ločeni plasti: spreminja se samo neprosojnost, zato se
+ * pojavi in izgine postopoma.
+ */
+.inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   box-shadow: 0 10px 24px -6px rgba(235, 28, 56, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  /* Izginjanje (pri vračanju na vrh) je hitrejše, da senca ne obvisi na bordo pasu. */
+  transition: opacity 0.15s ease-out;
+}
+
+.scrolled .inner::after {
+  opacity: 1;
+  transition: opacity 0.4s ease-in-out;
 }
 
 /* Polna barva po pomiku in ob odprtem mobilnem meniju. */
@@ -63,7 +77,7 @@
   display: block;
   width: auto;
   height: 2.75rem;
-  transition: height 0.25s ease;
+  transition: height 0.4s ease-in-out;
 }
 
 .stuck .logoImage {
@@ -312,6 +326,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .inner,
+  .inner::after,
   .logoImage,
   .link,
   .link::after,
