@@ -17,9 +17,9 @@ export default function HomePage() {
     <>
       <HomeHero />
       <UpcomingEventsSection />
-      <PisarnaSection />
       <LatestNewsSection />
       <ProjectsSection />
+      <PisarnaSection />
       <MembershipSection />
       <NewsletterSection />
       <ParticipationSection />

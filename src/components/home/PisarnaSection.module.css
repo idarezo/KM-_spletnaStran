@@ -1,18 +1,78 @@
-/* Lažji pas (bel, manjši naslov), da ne prevlada nad dogodki. */
+/*
+ * Kremen (bež) pas: njegova barva se ujema s poševno mejo razdelka o članstvu, ki sledi.
+ */
 .section {
   margin-inline: calc(-1 * var(--page-gutter));
-  padding: clamp(2rem, 4vw, 3.5rem) var(--page-gutter);
-  background: var(--color-white);
+  padding: clamp(2.5rem, 6vw, 5.5rem) var(--page-gutter) clamp(1.5rem, 3vw, 2.5rem);
+  overflow: hidden;
+  background: var(--color-cream);
   color: var(--color-ink);
   scroll-margin-top: var(--header-height);
 }
 
-.inner {
+.eyebrow {
+  margin-bottom: 0.75rem;
+  color: var(--color-burgundy);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.heading {
+  font-size: clamp(2.6rem, 9vw, 8.5rem);
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.line {
+  display: block;
+}
+
+/* Druga vrstica je zamaknjena v desno (asimetrija). */
+.line + .line {
+  padding-left: clamp(0rem, 9vw, 9rem);
+}
+
+.accent {
+  color: var(--color-primary);
+  font-style: normal;
+}
+
+.pulseArea {
+  position: relative;
+  height: clamp(2.25rem, 5vw, 4.5rem);
+  margin-top: 0.5rem;
+}
+
+.pulse {
+  top: 0;
+  left: 0;
+  width: min(100%, 56rem);
+  height: 100%;
+  color: var(--color-primary);
+}
+
+.layout {
   display: grid;
-  max-width: 68rem;
-  margin-inline: auto;
-  gap: clamp(1.25rem, 3.5vw, 3rem);
-  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: end;
+  margin-top: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.media {
+  position: relative;
+}
+
+/* Velika fotografija v belem okvirju na rdeči, rahlo zamaknjeni podlagi. */
+.frame {
+  position: relative;
+  padding: clamp(0.5rem, 1vw, 0.8rem);
+  background: var(--color-white);
+  box-shadow: clamp(0.75rem, 1.6vw, 1.5rem) clamp(0.75rem, 1.6vw, 1.5rem) 0 var(--color-primary);
+  margin-right: clamp(0.75rem, 1.6vw, 1.5rem);
+  transform: rotate(-1.4deg);
 }
 
 /* Razmerje 3:2 ustreza izvirni fotografiji (nič ni obrezano). */
@@ -25,28 +85,74 @@
 
 .image {
   object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.heading {
-  max-width: 18ch;
-  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
-  letter-spacing: -0.01em;
-  line-height: 1;
+.frame:hover .image {
+  transform: scale(1.03);
+}
+
+/* Tri nalepke: na ozkih zaslonih v vrsti pod fotografijo. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.75rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  list-style: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  box-shadow: 3px 3px 0 var(--color-ink);
+  font-size: clamp(0.95rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
   text-transform: uppercase;
 }
 
+.tagRed {
+  background: var(--color-burgundy);
+  color: var(--color-white);
+  transform: rotate(-4deg);
+}
+
+.tagYellow {
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  transform: rotate(3deg);
+}
+
+.tagBurgundy {
+  background: var(--color-white);
+  color: var(--color-burgundy);
+  transform: rotate(-2deg);
+}
+
+.lead {
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
 .text {
-  max-width: 34rem;
-  margin-top: 0.75rem;
+  max-width: 32rem;
+  margin-top: 1rem;
   color: var(--color-muted);
+  font-size: 1.05rem;
   line-height: 1.55;
 }
 
 .facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 2.5rem;
-  margin-block: 1.1rem 1.4rem;
+  gap: 1rem 2.5rem;
+  margin-block: 1.5rem 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--color-ink);
   line-height: 1.5;
 }
 
@@ -58,8 +164,50 @@
   text-transform: uppercase;
 }
 
-@media (min-width: 48rem) {
-  .inner {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+.bridge {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* Namizje: fotografija večji levi del, besedilo desno; nalepke segajo čez rob fotografije. */
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  }
+
+  .tags {
+    position: static;
+    margin: 0;
+  }
+
+  .tagItem {
+    position: absolute;
+    z-index: 1;
+  }
+
+  .tagItem:nth-child(1) {
+    top: -1.4rem;
+    left: -1rem;
+  }
+
+  .tagItem:nth-child(2) {
+    top: 18%;
+    right: -0.5rem;
+  }
+
+  .tagItem:nth-child(3) {
+    bottom: -1.1rem;
+    left: 12%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+
+  .frame:hover .image {
+    transform: none;
   }
 }

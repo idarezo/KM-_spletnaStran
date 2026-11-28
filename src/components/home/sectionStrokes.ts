@@ -47,3 +47,13 @@ export const ideaRays: readonly Stroke[] = [
   { d: "M74 42 C 76 30, 80 20, 86 10", delay: 1.1, duration: 0.22, width: 5 },
   { d: "M98 52 C 104 45, 109 40, 116 34", delay: 1.25, duration: 0.2, width: 5 },
 ];
+
+/** Pisarna: srčni utrip pod naslovom (»srce bije«). viewBox 600 × 80. */
+export const heartbeat: readonly Stroke[] = [
+  {
+    d: "M4 46 L 128 46 C 140 46 146 32 156 32 C 166 32 170 46 182 46 L 214 46 L 232 62 L 258 8 L 286 74 L 306 46 L 344 46 C 358 46 364 24 380 24 C 396 24 400 46 416 46 L 452 46 L 464 56 L 482 28 L 500 46 L 596 46",
+    delay: 0.35,
+    duration: 1.7,
+    width: 5,
+  },
+];
