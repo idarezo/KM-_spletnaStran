@@ -2,12 +2,21 @@
  * Temen pas čez celotno širino.
  */
 .section {
+  /* Barva poševne meje = barva blokov nad razdelkom (zloženo: spodnji rdeči). */
+  --cta-edge: var(--color-primary);
+
   position: relative;
   overflow: hidden;
   margin: 0 calc(-1 * var(--page-gutter));
   padding: clamp(3rem, 7vw, 6rem) var(--page-gutter) clamp(2.5rem, 5vw, 4rem);
   background: var(--color-footer);
   color: var(--color-white);
+}
+
+@media (min-width: 60rem) {
+  .section {
+    --cta-edge: linear-gradient(90deg, var(--color-burgundy) 50%, var(--color-primary) 50%);
+  }
 }
 
 .heading {

@@ -1,15 +1,15 @@
-/* Bordo pas (#750E1C) čez celotno širino. */
+/* Bordo blok (#750E1C); širino in odmike usklajuje ClosingPair. */
 .section {
-  position: relative;
-  margin-inline: calc(-1 * var(--page-gutter));
-  padding: clamp(3rem, 7vw, 6rem) var(--page-gutter);
+  display: flex;
+  flex-direction: column;
+  padding: var(--cta-padding-top) var(--cta-padding-inline) var(--cta-padding-bottom);
   background: var(--color-burgundy);
   color: var(--color-white);
 }
 
 .heading {
   max-width: 14ch;
-  font-size: clamp(2.25rem, 6vw, 5.25rem);
+  font-size: var(--cta-heading-size);
   letter-spacing: -0.02em;
   line-height: 0.92;
   text-transform: uppercase;
@@ -45,79 +45,46 @@
 }
 
 .lead {
-  max-width: 36rem;
+  max-width: 34rem;
   margin-top: clamp(1.4rem, 3vw, 2.25rem);
-  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   line-height: 1.5;
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  margin-top: clamp(2rem, 5vw, 3.5rem);
+/* Trije razlogi kot urejevalski seznam z ločilnimi črtami (brez kartic). */
+.points {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
   list-style: none;
 }
 
-/* Blok v slogu nalepke: barvna podlaga, rahel nagib, rdeča odmaknjena senca. */
-.card {
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.9rem;
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
-  box-shadow: 6px 6px 0 var(--color-primary);
-  color: var(--color-ink);
-  transform: rotate(var(--tilt, 0deg));
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+.point {
+  padding-block: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-.card:hover {
-  box-shadow: 9px 9px 0 var(--color-primary);
-  transform: translateY(-4px) rotate(0deg);
-}
-
-.yellow {
-  background: var(--color-yellow);
-}
-
-.cream {
-  background: var(--color-cream);
-}
-
-.white {
-  background: var(--color-white);
-}
-
-.cardTitle {
-  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
-  letter-spacing: -0.01em;
-  line-height: 1;
+.pointTitle {
+  color: var(--color-yellow);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  line-height: 1.15;
   text-transform: uppercase;
 }
 
-.cardText {
-  color: var(--color-muted);
-  font-size: 1.02rem;
+.pointText {
+  max-width: 36rem;
+  margin-top: 0.35rem;
+  font-size: 0.98rem;
   line-height: 1.5;
+}
+
+/* Gumb vedno na dnu bloka (poravnan z gumbom sosednjega bloka). */
+.footer {
+  margin-top: auto;
 }
 
 .conditions {
-  max-width: 40rem;
-  margin: clamp(2rem, 5vw, 3rem) 0 1.5rem;
-  font-size: 1.05rem;
+  max-width: 36rem;
+  margin: 0.5rem 0 1.5rem;
+  font-size: 0.92rem;
   line-height: 1.5;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card {
-    transition: none;
-  }
-
-  .card:hover {
-    transform: rotate(var(--tilt, 0deg));
-  }
+  opacity: 0.85;
 }

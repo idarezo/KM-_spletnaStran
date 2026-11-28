@@ -1,0 +1,24 @@
+/*
+ * Par čez celotno širino. Skupne mere obeh blokov so spremenljivke, da sta res enakovredna.
+ * Zgornji odmik je večji od višine poševne meje (SlantedEdge), zato ta ne prekrije vsebine.
+ */
+.pair {
+  --cta-padding-top: clamp(3.5rem, 7vw, 6rem);
+  --cta-padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  --cta-padding-inline: var(--page-gutter);
+  --cta-heading-size: clamp(2.25rem, 9vw, 4rem);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: calc(-1 * var(--page-gutter));
+}
+
+@media (min-width: 60rem) {
+  .pair {
+    --cta-padding-inline: clamp(var(--page-gutter), 4vw, 4.5rem);
+    --cta-heading-size: clamp(2.25rem, 4.6vw, 4.75rem);
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

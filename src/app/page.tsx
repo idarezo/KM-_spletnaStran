@@ -1,8 +1,7 @@
+import { ClosingPair } from "@/components/home/ClosingPair";
 import { HomeHero } from "@/components/home/HomeHero";
 import { LatestNewsSection } from "@/components/home/LatestNewsSection";
-import { MembershipSection } from "@/components/home/MembershipSection";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
-import { ParticipationSection } from "@/components/home/ParticipationSection";
 import { PisarnaSection } from "@/components/home/PisarnaSection";
 import { ProjectsSection } from "@/components/home/ProjectsSection";
 import { UpcomingEventsSection } from "@/components/home/UpcomingEventsSection";
@@ -20,9 +19,8 @@ export default function HomePage() {
       <LatestNewsSection />
       <ProjectsSection />
       <PisarnaSection />
-      <MembershipSection />
+      <ClosingPair />
       <NewsletterSection />
-      <ParticipationSection />
     </>
   );
 }

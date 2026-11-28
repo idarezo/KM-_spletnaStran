@@ -17,10 +17,11 @@ const TAG_STYLES = [
 ] as const;
 
 /**
- * »Pisarna kot srce KMŠ«: uvod v zaključni sklop domače strani. Velik naslov s srčnim utripom,
- * asimetrična postavitev (velika fotografija in nalepke levo, besedilo desno) in ročno napisan
- * prehod v naslednji razdelek o članstvu. Naslov in uradne ure so iz siteConfig.contact.
- * Fotografija je z uradne strani KMŠ o koncertih v Pisarni (avtorski žig ostane viden).
+ * »Pisarna kot srce KMŠ«: samostojen vodoravni razdelek. Na eni strani velika fotografija z
+ * nalepkami, na drugi naslov s srčnim utripom, opis, lokacija z uradnimi urami in zemljevid.
+ * Ročno napisan zapis spodaj vodi v pozivna bloka (ClosingPair).
+ * Naslov in uradne ure so iz siteConfig.contact. Fotografija je z uradne strani KMŠ o koncertih
+ * v Pisarni (avtorski žig ostane viden).
  */
 export function PisarnaSection() {
   const { address, officeHours } = siteConfig.contact;
@@ -29,20 +30,6 @@ export function PisarnaSection() {
   return (
     <section id={pisarna.id} aria-labelledby="pisarna-heading" className={styles.section}>
       <ScrollToPisarna />
-
-      <Reveal>
-        <p className={styles.eyebrow}>{t.eyebrow}</p>
-        <h2 id="pisarna-heading" className={styles.heading}>
-          <span className={styles.line}>{t.titleStart}</span>{" "}
-          <span className={styles.line}>
-            <em className={styles.accent}>{t.titleAccent}</em> {t.titleEnd}
-          </span>
-        </h2>
-      </Reveal>
-      {/* Srčni utrip, ki se nariše pod naslovom. */}
-      <div className={styles.pulseArea}>
-        <DrawnStroke viewBox="0 0 600 80" strokes={heartbeat} className={styles.pulse} stretch />
-      </div>
 
       <div className={styles.layout}>
         <div className={styles.media}>
@@ -53,7 +40,7 @@ export function PisarnaSection() {
                   src="/images/projects/koncerti-v-pisarni.jpg"
                   alt={t.photoAlt}
                   fill
-                  sizes="(max-width: 959px) 92vw, 62vw"
+                  sizes="(max-width: 959px) 92vw, 55vw"
                   className={styles.image}
                 />
               </div>
@@ -73,26 +60,41 @@ export function PisarnaSection() {
           </ul>
         </div>
 
-        <Reveal delay={0.15} className={styles.info}>
-          <p className={styles.lead}>{t.lead}</p>
-          <p className={styles.text}>{t.text}</p>
-          <dl className={styles.facts}>
-            <div>
-              <dt>{t.addressLabel}</dt>
-              <dd>{address}</dd>
-            </div>
-            <div>
-              <dt>{t.hoursLabel}</dt>
-              {officeHours.map((hours) => (
-                <dd key={hours}>{hours}</dd>
-              ))}
-            </div>
-          </dl>
-          <ButtonLink label={t.mapLabel} href={pisarna.mapUrl} variant="red" external />
-        </Reveal>
+        <div className={styles.info}>
+          <Reveal>
+            <p className={styles.eyebrow}>{t.eyebrow}</p>
+            <h2 id="pisarna-heading" className={styles.heading}>
+              <span className={styles.line}>{t.titleStart}</span>{" "}
+              <span className={styles.line}>
+                <em className={styles.accent}>{t.titleAccent}</em> {t.titleEnd}
+              </span>
+            </h2>
+          </Reveal>
+          {/* Srčni utrip, ki se nariše pod naslovom. */}
+          <div className={styles.pulseArea}>
+            <DrawnStroke viewBox="0 0 600 80" strokes={heartbeat} className={styles.pulse} stretch />
+          </div>
+          <Reveal delay={0.15}>
+            <p className={styles.lead}>{t.lead}</p>
+            <p className={styles.text}>{t.text}</p>
+            <dl className={styles.facts}>
+              <div>
+                <dt>{t.addressLabel}</dt>
+                <dd>{address}</dd>
+              </div>
+              <div>
+                <dt>{t.hoursLabel}</dt>
+                {officeHours.map((hours) => (
+                  <dd key={hours}>{hours}</dd>
+                ))}
+              </div>
+            </dl>
+            <ButtonLink label={t.mapLabel} href={pisarna.mapUrl} variant="red" external />
+          </Reveal>
+        </div>
       </div>
 
-      {/* Prehod v »Bit član? To se splača!«. */}
+      {/* Prehod v pozivna bloka. */}
       <div className={styles.bridge}>
         <HandwrittenNote text={t.bridge} arrow="down" tone="red" tilt={-3} />
       </div>

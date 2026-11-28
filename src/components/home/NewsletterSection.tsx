@@ -13,7 +13,7 @@ import styles from "./NewsletterSection.module.css";
 export function NewsletterSection() {
   return (
     <section id="novicnik" aria-labelledby="newsletter-heading" className={styles.section}>
-      <SlantedEdge color="var(--color-burgundy)" higher="right" offset={["start 95%", "start 20%"]} tiltPast={0.8} />
+      <SlantedEdge color="var(--cta-edge)" higher="right" offset={["start 95%", "start 20%"]} tiltPast={0.8} />
       <DrawnStroke viewBox="0 0 360 220" strokes={mailTrail} className={styles.trail} />
       <Reveal>
         <h2 id="newsletter-heading" className={styles.heading}>

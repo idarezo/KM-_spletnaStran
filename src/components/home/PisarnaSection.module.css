@@ -3,7 +3,7 @@
  */
 .section {
   margin-inline: calc(-1 * var(--page-gutter));
-  padding: clamp(2.5rem, 6vw, 5.5rem) var(--page-gutter) clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(3rem, 6vw, 5.5rem) var(--page-gutter) clamp(1.5rem, 3vw, 2.5rem);
   overflow: hidden;
   background: var(--color-cream);
   color: var(--color-ink);
@@ -20,7 +20,7 @@
 }
 
 .heading {
-  font-size: clamp(2.6rem, 9vw, 8.5rem);
+  font-size: clamp(2.6rem, 9vw, 4.5rem);
   letter-spacing: -0.025em;
   line-height: 0.9;
   text-transform: uppercase;
@@ -30,11 +30,6 @@
   display: block;
 }
 
-/* Druga vrstica je zamaknjena v desno (asimetrija). */
-.line + .line {
-  padding-left: clamp(0rem, 9vw, 9rem);
-}
-
 .accent {
   color: var(--color-primary);
   font-style: normal;
@@ -42,14 +37,14 @@
 
 .pulseArea {
   position: relative;
-  height: clamp(2.25rem, 5vw, 4.5rem);
+  height: clamp(2.25rem, 3.5vw, 3.5rem);
   margin-top: 0.5rem;
 }
 
 .pulse {
   top: 0;
   left: 0;
-  width: min(100%, 56rem);
+  width: min(100%, 32rem);
   height: 100%;
   color: var(--color-primary);
 }
@@ -57,8 +52,7 @@
 .layout {
   display: grid;
   gap: clamp(2rem, 4vw, 4rem);
-  align-items: end;
-  margin-top: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
 }
 
 .media {
@@ -133,7 +127,8 @@
 }
 
 .lead {
-  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  margin-top: 1rem;
+  font-size: clamp(1.3rem, 1.8vw, 1.65rem);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -170,10 +165,14 @@
   margin-top: clamp(2rem, 4vw, 3rem);
 }
 
-/* Namizje: fotografija večji levi del, besedilo desno; nalepke segajo čez rob fotografije. */
+/* Namizje: fotografija levo, naslov in podatki desno; nalepke segajo čez rob fotografije. */
 @media (min-width: 60rem) {
   .layout {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+
+  .heading {
+    font-size: clamp(2.75rem, 5vw, 5.25rem);
   }
 
   .tags {
