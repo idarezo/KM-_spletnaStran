@@ -1,0 +1,19 @@
+/* position + z-index: povezava je klikljiva tudi znotraj kartice, ki je v celoti povezava. */
+.link {
+  position: relative;
+  z-index: 2;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.link:hover {
+  color: var(--color-burgundy);
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}

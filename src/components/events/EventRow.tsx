@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Fragment } from "react";
+import { EventLocation } from "@/components/place/EventLocation";
 import { getEventStatus } from "@/lib/eventStatus";
 import { formatTimeRange, getDateParts } from "@/lib/formatDate";
 import type { ClubEvent } from "@/types/content";
@@ -12,7 +14,7 @@ interface EventRowProps {
  * Ena vrstica dogodka (urejevalski slog): datum | kategorija + naslov | opis (+ ura, lokacija) | puščica.
  * Datum: velik dan (rdeč) z mesecem pod njim (pri preteklih še leto). Brez datuma: pri projektu
  * piše »Projekt« in pogostost (če je preverjena), sicer »Datum sledi«.
- * Celotna vrstica je ena sama povezava: na uradno stran (nov zavihek), če je znana,
+ * Celotna vrstica je klikljiva: na uradno stran (nov zavihek), če je znana,
  * sicer na podrobnosti dogodka. Hover in fokus imata enak videz (rdeče ozadje, bela besedila).
  *
  * EventRowLink je samo povezava (za filtrirane sezname, kjer ovojni <li> zagotovi filter);
@@ -32,9 +34,12 @@ export const eventRowItemClass = styles.item;
 export function EventRowLink({ event }: EventRowProps) {
   const dateParts = getDateParts(event.date);
   const status = getEventStatus(event);
-  const meta = [formatTimeRange(event.time, event.endTime), event.location, event.price]
-    .filter(Boolean)
-    .join(" · ");
+  const time = formatTimeRange(event.time, event.endTime);
+  const meta = [
+    time,
+    event.location ? <EventLocation key="location" location={event.location} /> : null,
+    event.price,
+  ].filter(Boolean);
 
   const content = (
     <>
@@ -62,7 +67,16 @@ export function EventRowLink({ event }: EventRowProps) {
       </span>
       <span className={styles.details}>
         <span className={styles.description}>{event.summary}</span>
-        {meta ? <span className={styles.location}>{meta}</span> : null}
+        {meta.length > 0 ? (
+          <span className={styles.location}>
+            {meta.map((item, index) => (
+              <Fragment key={index}>
+                {index > 0 ? " · " : null}
+                {item}
+              </Fragment>
+            ))}
+          </span>
+        ) : null}
       </span>
       <span className={styles.arrow} aria-hidden="true">
         <svg viewBox="0 0 24 24" width="24" height="24" focusable="false">
@@ -79,14 +93,19 @@ export function EventRowLink({ event }: EventRowProps) {
     </>
   );
 
-  return event.sourceUrl ? (
-    <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.row}>
+  // Vrstica je v celoti klikljiva prek raztegnjene povezave; kraj ima nad njo svojo povezavo.
+  return (
+    <div className={styles.row}>
       {content}
-      <span className={styles.srOnly}> (odpre se v novem zavihku)</span>
-    </a>
-  ) : (
-    <Link href={`/dogodki/${event.slug}`} className={styles.row}>
-      {content}
-    </Link>
+      {event.sourceUrl ? (
+        <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.overlay}>
+          <span className={styles.srOnly}>{event.title} (odpre se v novem zavihku)</span>
+        </a>
+      ) : (
+        <Link href={`/dogodki/${event.slug}`} className={styles.overlay}>
+          <span className={styles.srOnly}>{event.title}</span>
+        </Link>
+      )}
+    </div>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { EventLocation } from "@/components/place/EventLocation";
 import { Reveal } from "@/components/ui/Reveal";
 import { formatTimeRange } from "@/lib/formatDate";
 import type { ClubEvent } from "@/types/content";
@@ -25,7 +26,11 @@ function calendarParts(isoDate: string) {
 /** En list trgalnega koledarja: glava z mesecem, velik dan, perforacija in podatki o dogodku. */
 function CalendarSheet({ event }: { event: ClubEvent }) {
   const parts = event.date ? calendarParts(event.date) : null;
-  const meta = [formatTimeRange(event.time, event.endTime), event.location, event.price].filter(Boolean);
+  const meta = [
+    formatTimeRange(event.time, event.endTime),
+    event.location ? <EventLocation key="location" location={event.location} /> : null,
+    event.price,
+  ].filter(Boolean);
 
   const content = (
     <>
@@ -42,8 +47,8 @@ function CalendarSheet({ event }: { event: ClubEvent }) {
         {event.category ? <span className={styles.category}>{event.category}</span> : null}
         {event.sticker ? <span className={styles.sticker}>{event.sticker}</span> : null}
         <h3 className={styles.title}>{event.title}</h3>
-        {meta.map((item) => (
-          <span key={item} className={styles.meta}>
+        {meta.map((item, index) => (
+          <span key={index} className={styles.meta}>
             {item}
           </span>
         ))}
@@ -63,21 +68,25 @@ function CalendarSheet({ event }: { event: ClubEvent }) {
     </>
   );
 
-  return event.sourceUrl ? (
-    <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.sheet}>
+  return (
+    <div className={styles.sheet}>
       {content}
-      <span className={styles.srOnly}> (odpre se v novem zavihku)</span>
-    </a>
-  ) : (
-    <Link href={`/dogodki/${event.slug}`} className={styles.sheet}>
-      {content}
-    </Link>
+      {event.sourceUrl ? (
+        <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" className={styles.overlay}>
+          <span className={styles.srOnly}>{event.title} (odpre se v novem zavihku)</span>
+        </a>
+      ) : (
+        <Link href={`/dogodki/${event.slug}`} className={styles.overlay}>
+          <span className={styles.srOnly}>{event.title}</span>
+        </Link>
+      )}
+    </div>
   );
 }
 
 /**
- * Dogodki kot lističi trgalnega koledarja (rahlo nagnjeni, kot polaroidi). Vsak listič je ena
- * povezava; ob hoverju ali fokusu se dvigne in poravna. Zaporedno se pojavijo ob drsenju.
+ * Dogodki kot lističi trgalnega koledarja (rahlo nagnjeni, kot polaroidi). Vsak listič je v celoti
+ * klikljiv; ob hoverju ali fokusu se dvigne in poravna. Zaporedno se pojavijo ob drsenju.
  */
 export function CalendarSheets({ events }: { events: ClubEvent[] }) {
   return (

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { navigation, siteConfig, socialLinks, youtubeUrl } from "@/data/site";
+import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
+import { navigation, pisarna, siteConfig, socialLinks, youtubeUrl } from "@/data/site";
 import styles from "./Footer.module.css";
 
 /**
@@ -19,7 +20,9 @@ export function Footer() {
 
         <address className={styles.contact}>
           <h3 className={styles.label}>Kontakt</h3>
-          <p>{contact.address}</p>
+          <p>
+            {pisarna.name}, {contact.address}
+          </p>
           <p>
             <a href={`mailto:${contact.email}`} className={styles.link}>
               {contact.email}
@@ -60,6 +63,10 @@ export function Footer() {
               </a>
             </li>
           </ul>
+          <div className={styles.newsletter}>
+            <h3 className={styles.label}>Novice na mail</h3>
+            <NewsletterForm variant="compact" />
+          </div>
         </div>
       </div>
     </footer>

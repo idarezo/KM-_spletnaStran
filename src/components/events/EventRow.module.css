@@ -46,14 +46,22 @@
  * ikona ostanejo temni/primarni (kontrast ostaja visok). Premik naslova in puščice je spodaj.
  */
 .row:hover::before,
-.row:focus-visible::before {
+.row:has(> .overlay:focus-visible)::before {
   transform: scaleY(1);
   transform-origin: top;
 }
 
-.row:focus-visible {
+.row:has(> .overlay:focus-visible) {
   outline: 3px solid #181818;
   outline-offset: -3px;
+}
+
+/* Povezava čez celo vrstico (pod morebitno povezavo kraja, ki ima z-index 2). */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  outline: none;
 }
 
 .date {
@@ -183,7 +191,7 @@
 }
 
 .row:hover .title,
-.row:focus-visible .title {
+.row:has(> .overlay:focus-visible) .title {
   transform: translateX(6px);
 }
 
@@ -229,7 +237,7 @@
 }
 
 .row:hover .arrow svg,
-.row:focus-visible .arrow svg {
+.row:has(> .overlay:focus-visible) .arrow svg {
   transform: translate(3px, -3px);
 }
 
@@ -301,9 +309,9 @@
   }
 
   .row:hover .title,
-  .row:focus-visible .title,
+  .row:has(> .overlay:focus-visible) .title,
   .row:hover .arrow svg,
-  .row:focus-visible .arrow svg {
+  .row:has(> .overlay:focus-visible) .arrow svg {
     transform: none;
   }
 }

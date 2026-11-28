@@ -1,4 +1,6 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { EventLocation } from "@/components/place/EventLocation";
 import { Band } from "@/components/ui/Band";
 import { CTASection } from "@/components/ui/CTASection";
 import { PageHero } from "@/components/ui/PageHero";
@@ -12,10 +14,13 @@ import styles from "./EventDetail.module.css";
 /** Podrobnosti dogodka: velik naslov, ključna dejstva (datum, ura, lokacija, vstop) in opis. */
 export function EventDetail({ event }: { event: ClubEvent }) {
   const status = getEventStatus(event);
-  const facts: { label: string; value: string }[] = [
+  const facts: { label: string; value: ReactNode }[] = [
     { label: "Datum", value: formatDate(event.date, "Datum sledi") },
     ...(event.time ? [{ label: "Ura", value: formatTimeRange(event.time, event.endTime) ?? "" }] : []),
-    { label: "Lokacija", value: event.location ?? "Lokacija sledi" },
+    {
+      label: "Lokacija",
+      value: event.location ? <EventLocation location={event.location} /> : "Lokacija sledi",
+    },
     ...(event.price ? [{ label: "Vstop", value: event.price }] : []),
   ];
 

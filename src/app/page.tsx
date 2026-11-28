@@ -3,6 +3,7 @@ import { LatestNewsSection } from "@/components/home/LatestNewsSection";
 import { MembershipSection } from "@/components/home/MembershipSection";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { ParticipationSection } from "@/components/home/ParticipationSection";
+import { PisarnaSection } from "@/components/home/PisarnaSection";
 import { ProjectsSection } from "@/components/home/ProjectsSection";
 import { UpcomingEventsSection } from "@/components/home/UpcomingEventsSection";
 
@@ -16,6 +17,7 @@ export default function HomePage() {
     <>
       <HomeHero />
       <UpcomingEventsSection />
+      <PisarnaSection />
       <LatestNewsSection />
       <ProjectsSection />
       <MembershipSection />

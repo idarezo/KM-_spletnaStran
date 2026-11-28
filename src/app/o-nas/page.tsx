@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PlaceLink } from "@/components/place/PlaceLink";
 import { TeamMemberCard } from "@/components/team/TeamMemberCard";
 import { Band } from "@/components/ui/Band";
 import { CTASection } from "@/components/ui/CTASection";
@@ -47,7 +48,7 @@ export default async function AboutPage() {
               hkrati pa z veliko željo po spremembi, rasti ter nabiranju lastnih izkušenj in znanja.
             </p>
             <p className={styles.text}>
-              Leta 2017 smo ustvarili Pisarno, ki omogoča, da vsak najde svoj prostor za delo,
+              Leta 2017 smo ustvarili <PlaceLink>Pisarno</PlaceLink>, ki omogoča, da vsak najde svoj prostor za delo,
               spodbuja povezovanje ter gosti torkova predavanja in petkove koncerte mladih
               glasbenikov.
             </p>

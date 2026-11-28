@@ -1,5 +1,6 @@
 /* Bordo pas (#750E1C) čez celotno širino. */
 .section {
+  position: relative;
   margin-inline: calc(-1 * var(--page-gutter));
   padding: clamp(3rem, 7vw, 6rem) var(--page-gutter);
   background: var(--color-burgundy);
@@ -15,9 +16,37 @@
   overflow-wrap: anywhere;
 }
 
+/* Ročno narisani poudarki (DrawnStroke). */
+.word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.underline {
+  bottom: -0.3em;
+  left: -0.04em;
+  width: 104%;
+  height: 0.36em;
+  color: var(--color-yellow);
+}
+
+.ctaWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.sparks {
+  top: -0.9rem;
+  right: -3rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--color-yellow);
+}
+
 .lead {
   max-width: 36rem;
-  margin-top: 1rem;
+  margin-top: clamp(1.4rem, 3vw, 2.25rem);
   font-size: clamp(1.05rem, 1.6vw, 1.3rem);
   line-height: 1.5;
 }

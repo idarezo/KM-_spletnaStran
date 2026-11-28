@@ -48,6 +48,10 @@
   list-style: none;
 }
 
+.newsletter {
+  margin-top: 1.75rem;
+}
+
 .link {
   color: var(--color-white);
   text-decoration: underline;
@@ -87,7 +91,7 @@
 
 @media (min-width: 72rem) {
   .inner {
-    grid-template-columns: 1.2fr 1.4fr 0.8fr 0.8fr;
+    grid-template-columns: 1.1fr 1.3fr 0.7fr 1.4fr;
   }
 }
 

@@ -63,3 +63,14 @@ export const navigation: NavItem[] = [
   { label: "O nas", href: "/o-nas" },
   { label: "Kontakt", href: "/kontakt" },
 ];
+
+/**
+ * Pisarna: prostor KMŠ. Razdelek je na domači strani (#pisarna); povezava na zemljevid se
+ * sestavi iz naslova v siteConfig.contact.
+ */
+export const pisarna = {
+  name: "Pisarna KMŠ",
+  id: "pisarna",
+  href: "/#pisarna",
+  mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact.address)}`,
+} as const;

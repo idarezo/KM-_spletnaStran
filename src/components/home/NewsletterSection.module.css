@@ -2,6 +2,8 @@
  * Temen pas čez celotno širino.
  */
 .section {
+  position: relative;
+  overflow: hidden;
   margin: 0 calc(-1 * var(--page-gutter));
   padding: clamp(3rem, 7vw, 6rem) var(--page-gutter) clamp(2.5rem, 5vw, 4rem);
   background: var(--color-footer);
@@ -17,17 +19,87 @@
   overflow-wrap: anywhere;
 }
 
+/* Ročno narisani poudarki (DrawnStroke). */
+.word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.underline {
+  bottom: -0.34em;
+  left: -0.03em;
+  width: 103%;
+  height: 0.4em;
+  color: var(--color-primary);
+}
+
+/* Pot sporočila je v praznem desnem delu; na ožjih zaslonih zanjo ni prostora. */
+/* .section pred razredom: močnejše od osnovnega display: block v DrawnStroke. */
+.section .trail {
+  display: none;
+  color: var(--color-yellow);
+}
+
+@media (min-width: 64rem) {
+  .section .trail {
+    display: block;
+    top: 38%;
+    left: max(44rem, 52%);
+    width: min(24rem, 30vw);
+    aspect-ratio: 360 / 220;
+  }
+}
+
 .lead {
   max-width: 32rem;
-  margin-top: 1rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
   color: #d8d8d8;
   font-size: clamp(1.05rem, 1.6vw, 1.3rem);
   line-height: 1.5;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 1.5rem;
+.form {
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.alternative {
+  margin-top: 1.5rem;
+}
+
+.instagram {
+  color: var(--color-white);
+  font-size: 1.05rem;
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s ease;
+}
+
+.instagram:hover {
+  color: var(--color-yellow);
+}
+
+.instagram:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 4px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instagram {
+    transition: none;
+  }
 }

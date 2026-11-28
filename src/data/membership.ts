@@ -39,6 +39,59 @@ export const membershipExamples = [
   "Za člane je bila vstopnica za aFTeR (20. 11. 2026) 8 €.",
 ] as const;
 
+/**
+ * Trije razlogi za včlanitev (razdelek »Bit član? To se splača!« na domači strani).
+ * Viri (pregledano 28. 11. 2026):
+ *  - https://www.klub-kms.si/clani/ (posebne ugodnosti, nova poznanstva, aktivisti: organizacija,
+ *    fotografija, video, marketing, oblikovanje; izkušnje; študenti in dijaki),
+ *  - https://www.klub-kms.si/ideje-clanov/ (predlogi dogodkov),
+ *  - primera ugodnosti iz events.ts (sito in lino tisk, aFTeR).
+ * Splošnih popustov ali drugih pravic ne dodajaj, dokler jih KMŠ ne potrdi.
+ * Angleška besedila (en) so pripravljena za prihodnjo angleško različico; stran je zdaj samo
+ * v slovenščini.
+ */
+export const membershipHighlights = [
+  {
+    id: "ugodnosti",
+    sl: {
+      label: "Ugodnosti",
+      title: "Posebne ugodnosti",
+      text: "Kot član imaš ugodnosti na izbranih dogodkih. Delavnica sito in lino tiska je bila za člane brezplačna, vstopnica za aFTeR pa je člane stala 8 €.",
+    },
+    en: {
+      label: "Perks",
+      title: "Member perks",
+      text: "As a member you get perks at selected events. The screen and linocut printing workshop was free for members, and a member ticket for aFTeR cost €8.",
+    },
+  },
+  {
+    id: "druzenje",
+    sl: {
+      label: "Ljudje",
+      title: "Nova ekipa in druženje",
+      text: "Spoznaš nove ljudi in se povežeš z drugimi študenti in dijaki. Vidimo se na koncertih, pub kvizih, delavnicah in predavanjih.",
+    },
+    en: {
+      label: "People",
+      title: "New people, good company",
+      text: "Meet new people and connect with other university and high school students. See you at concerts, pub quizzes, workshops and talks.",
+    },
+  },
+  {
+    id: "soustvarjanje",
+    sl: {
+      label: "Soustvarjanje",
+      title: "Soustvarjaj dogajanje",
+      text: "Maš idejo za dogodek? Povej nam jo ali se pridruži ekipi pri organizaciji, fotografiji, videu, oblikovanju ali marketingu in si naberi izkušnje.",
+    },
+    en: {
+      label: "Co-create",
+      title: "Make it happen",
+      text: "Got an idea for an event? Tell us, or join the team in organising, photography, video, design or marketing and gain experience along the way.",
+    },
+  },
+] as const;
+
 // VZORČNI PODATKI – prave ugodnosti članstva bodo dodane pozneje.
 export const membershipBenefits: MembershipBenefit[] = [
   {
