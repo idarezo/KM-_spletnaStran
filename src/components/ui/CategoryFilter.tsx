@@ -38,6 +38,7 @@ export function CategoryFilter({
         <div role="group" aria-label={label} className={`${styles.chips} ${styles[tone]}`}>
           {[ALL, ...categories].map((category) => (
             <button
+              suppressHydrationWarning
               key={category}
               type="button"
               className={styles.chip}

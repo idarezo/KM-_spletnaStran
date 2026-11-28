@@ -140,6 +140,7 @@ export function EventsCalendar({ events, today }: { events: ClubEvent[]; today: 
         </ul>
         <div className={styles.nav}>
           <button
+            suppressHydrationWarning
             type="button"
             className={styles.navButton}
             onClick={() => go(-1)}
@@ -149,6 +150,7 @@ export function EventsCalendar({ events, today }: { events: ClubEvent[]; today: 
             ←
           </button>
           <button
+            suppressHydrationWarning
             type="button"
             className={styles.navButton}
             onClick={() => go(1)}

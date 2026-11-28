@@ -19,6 +19,12 @@ interface NewsletterFormProps {
   variant?: "default" | "compact";
 }
 
+/*
+ * suppressHydrationWarning na gumbih in poljih (tukaj in drugod): nekatere razširitve brskalnika
+ * (npr. samodejno izpolnjevanje) pred nalaganjem Reacta dodajo atribut fdprocessedid, zaradi česar
+ * se v razvojnem načinu pojavi opozorilo o neujemanju. Utiša samo ta element, ne njegovih otrok.
+ */
+
 /** Prijava na novice: eno polje za e-naslov, pošiljanje prek Web3Forms, skrito polje proti spamu. */
 export function NewsletterForm({ variant = "default" }: NewsletterFormProps) {
   // useId: obrazec je lahko na isti strani večkrat (domača stran in noga).
@@ -98,6 +104,7 @@ export function NewsletterForm({ variant = "default" }: NewsletterFormProps) {
               E-naslov za novice
             </label>
             <input
+              suppressHydrationWarning
               ref={inputRef}
               id={emailId}
               className={styles.input}
@@ -115,11 +122,12 @@ export function NewsletterForm({ variant = "default" }: NewsletterFormProps) {
               aria-invalid={status === "invalid"}
               aria-describedby={`${noteId} ${messageId}`}
             />
-            <button type="submit" className={styles.button} disabled={status === "sending"}>
+            <button suppressHydrationWarning type="submit" className={styles.button} disabled={status === "sending"}>
               {status === "sending" ? "Pošiljam…" : "Pošlji mi novice!"}
             </button>
           </div>
           <input
+            suppressHydrationWarning
             type="checkbox"
             name="botcheck"
             className={styles.honeypot}

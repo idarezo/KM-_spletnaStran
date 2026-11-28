@@ -19,6 +19,7 @@ export function EventsViewSwitch({ calendar, list }: { calendar: ReactNode; list
       <div role="group" aria-label="Pogled na dogodke" className={styles.switch}>
         {VIEWS.map((item) => (
           <button
+            suppressHydrationWarning
             key={item.id}
             type="button"
             className={styles.button}

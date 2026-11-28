@@ -73,9 +73,9 @@ export function ContactForm() {
           {required ? <span aria-hidden="true"> *</span> : null}
         </label>
         {multiline ? (
-          <textarea {...common} rows={6} />
+          <textarea suppressHydrationWarning {...common} rows={6} />
         ) : (
-          <input {...common} type={name === "email" ? "email" : "text"} autoComplete={name === "email" ? "email" : name === "name" ? "name" : "off"} />
+          <input suppressHydrationWarning {...common} type={name === "email" ? "email" : "text"} autoComplete={name === "email" ? "email" : name === "name" ? "name" : "off"} />
         )}
         {errors[name] ? (
           <p id={errorId} className={styles.error}>
@@ -93,7 +93,7 @@ export function ContactForm() {
       {field("subject", "Zadeva", false)}
       {field("message", "Sporočilo", true, true)}
 
-      <button type="submit" className={styles.submit}>
+      <button suppressHydrationWarning type="submit" className={styles.submit}>
         Preveri sporočilo
       </button>
 

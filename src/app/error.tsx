@@ -13,7 +13,7 @@ export default function ErrorPage({ reset }: { error: Error; reset: () => void }
         lead="Stran se ni naložila. Poskusi znova ali se vrni na domačo stran."
       />
       <Band tone="cream">
-        <button type="button" className={styles.retry} onClick={reset}>
+        <button suppressHydrationWarning type="button" className={styles.retry} onClick={reset}>
           Poskusi znova
         </button>
       </Band>

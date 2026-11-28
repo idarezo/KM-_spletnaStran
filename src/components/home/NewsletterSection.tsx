@@ -17,9 +17,9 @@ export function NewsletterSection() {
       <DrawnStroke viewBox="0 0 360 220" strokes={mailTrail} className={styles.trail} />
       <Reveal>
         <h2 id="newsletter-heading" className={styles.heading}>
-          Čuj, nea{" "}
+          Ostani na{" "}
           <span className={styles.word}>
-            zamudit!
+            tekočem!
             <DrawnStroke viewBox="0 0 400 60" strokes={scribbleUnderline} className={styles.underline} stretch />
           </span>
         </h2>

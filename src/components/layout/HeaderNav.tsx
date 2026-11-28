@@ -18,6 +18,7 @@ function isActive(pathname: string, href: string): boolean {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/* ZAČASNO IZKLOPLJENO skupaj z gumbom »Pridi poleg«.
 function ArrowIcon() {
   return (
     <svg
@@ -39,13 +40,15 @@ function ArrowIcon() {
     </svg>
   );
 }
+*/
 
 /**
  * Navigacija: povezave in CTA na namizju, hamburger z ploščo na mobilnem prikazu.
  * Označuje aktivno stran, Escape zapre meni, fokus ostane v meniju, ko je odprt,
  * ozadje se ne drsi.
  */
-export function HeaderNav({ items, cta }: HeaderNavProps) {
+// ZAČASNO: `cta` ni v uporabi (gumb je izklopljen); za vrnitev: { items, cta }.
+export function HeaderNav({ items }: HeaderNavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -126,12 +129,16 @@ export function HeaderNav({ items, cta }: HeaderNavProps) {
         </ul>
       </nav>
 
+      {/* ZAČASNO IZKLOPLJENO: gumb »Pridi poleg« (namizje). Za vrnitev odkomentiraj ta blok,
+          blok v mobilni plošči, ArrowIcon zgoraj in `cta` v parametrih HeaderNav.
       <Link href={cta.href} className={`${styles.cta} ${styles.desktopCta}`}>
         {cta.label}
         <ArrowIcon />
       </Link>
+      */}
 
       <button
+        suppressHydrationWarning
         ref={buttonRef}
         type="button"
         className={styles.menuButton}
@@ -171,10 +178,12 @@ export function HeaderNav({ items, cta }: HeaderNavProps) {
             })}
           </ul>
         </nav>
+        {/* ZAČASNO IZKLOPLJENO: gumb »Pridi poleg« (mobilni meni).
         <Link href={cta.href} className={`${styles.cta} ${styles.mobileCta}`} onClick={closeMenu}>
           {cta.label}
           <ArrowIcon />
         </Link>
+        */}
       </div>
     </div>
   );

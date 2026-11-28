@@ -30,7 +30,7 @@ export const mailTrail: readonly Stroke[] = [
   { d: "M44 148 L 14 167 L 40 194", delay: 2.15, duration: 0.3, width: 5 },
 ];
 
-/** Čečkasta podčrtava pod »zamudit!« in »šparat!«. viewBox 400 × 60. */
+/** Čečkasta podčrtava pod »tekočem!« in »nami«. viewBox 400 × 60. */
 export const scribbleUnderline: readonly Stroke[] = [
   {
     d: "M8 24 C 96 10, 262 8, 390 14 C 292 20, 152 30, 46 42 C 150 36, 262 34, 352 38 C 290 43, 232 47, 178 54",

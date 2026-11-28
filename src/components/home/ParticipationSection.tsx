@@ -14,9 +14,9 @@ export function ParticipationSection() {
     <section id="sodeluj" aria-labelledby="ideas-heading" className={styles.section}>
       <Reveal y={32}>
         <h2 id="ideas-heading" className={styles.heading}>
-          Maš idejo? Nea je{" "}
+          Maš idejo? Posheraj z{" "}
           <span className={styles.word}>
-            šparat!
+            nami
             <DrawnStroke viewBox="0 0 400 60" strokes={scribbleUnderline} className={styles.underline} stretch />
           </span>
         </h2>

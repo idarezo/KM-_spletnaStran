@@ -1,4 +1,5 @@
-.heroActions {
+/* Gumb za prijavo in rokopisni zapis ob njem (na ozkih zaslonih zapis pade pod gumb). */
+.applyActions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -12,25 +13,53 @@
   text-transform: uppercase;
 }
 
+/* Kontrolni seznam pogojev: na ozkih zaslonih drug pod drugim, širše drug ob drugem. */
 .conditions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.25rem, 3vw, 2.5rem);
   margin-top: clamp(1.25rem, 3vw, 2rem);
   list-style: none;
 }
 
 .condition {
-  padding-top: 1rem;
+  padding-top: 1.25rem;
   border-top: 2px solid var(--color-ink);
 }
 
+.conditionInner {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* Ročno narisana kljukica (okrasna, DrawnStroke); vsaka ima svoj nagib in velikost. */
+.conditionInner .check {
+  position: relative;
+  flex: none;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-top: -0.65rem;
+  color: var(--color-primary);
+}
+
+.condition:nth-child(1) .check {
+  transform: rotate(-6deg);
+}
+
+.condition:nth-child(2) .check {
+  width: 2.85rem;
+  height: 2.85rem;
+  margin-top: -0.4rem;
+  transform: rotate(4deg);
+}
+
 .conditionTitle {
-  margin-top: 0.9rem;
   font-size: clamp(1.4rem, 2.8vw, 2.2rem);
   letter-spacing: -0.01em;
   line-height: 1;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .conditionText {
@@ -41,8 +70,24 @@
   line-height: 1.5;
 }
 
-.stepsCta {
-  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+.apply {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.applyText {
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@media (min-width: 48rem) {
+  .conditions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .benefitsLead {

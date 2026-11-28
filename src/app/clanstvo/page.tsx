@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { MembershipSteps } from "@/components/membership/MembershipSteps";
 import { Band } from "@/components/ui/Band";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { CTASection } from "@/components/ui/CTASection";
+import { DrawnStroke } from "@/components/ui/DrawnStroke";
 import { HandwrittenNote } from "@/components/ui/HandwrittenNote";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { StickerLabel } from "@/components/ui/StickerLabel";
+import { checkMarks } from "@/components/ui/strokes";
 import {
   membershipApplyUrl,
   membershipConditions,
   membershipExamples,
-  membershipSteps,
 } from "@/data/membership";
 import { siteConfig } from "@/data/site";
 import styles from "./page.module.css";
@@ -19,7 +19,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Članstvo",
   description:
-    "Včlani se v Klub mariborskih študentov: pogoji, koraki do včlanitve in povezava na spletno prijavnico.",
+    "Včlani se v Klub mariborskih študentov: pogoji za včlanitev in povezava na spletno prijavnico.",
 };
 
 export default function MembershipPage() {
@@ -30,14 +30,9 @@ export default function MembershipPage() {
         underline
         title="Kaj čakaš? Pridi poleg!"
         lead="Včlanitev v Klub mariborskih študentov je enostavna: izpolniš prijavni obrazec in si del ekipe."
-      >
-        <div className={styles.heroActions}>
-          <ButtonLink label="Izpolni prijavnico" href={membershipApplyUrl} external />
-          <HandwrittenNote text="to ni težko" arrow="none" tone="red" tilt={-4} />
-        </div>
-      </PageHero>
+      />
 
-      <Band tone="cream" labelledBy="conditions-heading">
+      <Band tone="cream" spacing="tight" labelledBy="conditions-heading">
         <Reveal>
           <h2 id="conditions-heading" className={styles.heading}>
             Kdo se lahko včlani?
@@ -46,28 +41,25 @@ export default function MembershipPage() {
         <ul className={styles.conditions}>
           {membershipConditions.map((condition, index) => (
             <li key={condition.title} className={styles.condition}>
-              <Reveal delay={index * 0.1}>
-                <StickerLabel variant={index === 0 ? "yellow" : "red"} tilt={index === 0 ? -2 : 2}>
-                  Pogoj {index + 1}
-                </StickerLabel>
-                <h3 className={styles.conditionTitle}>{condition.title}</h3>
-                <p className={styles.conditionText}>{condition.text}</p>
+              <Reveal delay={index * 0.1} className={styles.conditionInner}>
+                <DrawnStroke viewBox="0 0 60 60" strokes={checkMarks[index]} className={styles.check} />
+                <div>
+                  <h3 className={styles.conditionTitle}>{condition.title}</h3>
+                  <p className={styles.conditionText}>{condition.text}</p>
+                </div>
               </Reveal>
             </li>
           ))}
         </ul>
-      </Band>
-
-      <Band tone="white" labelledBy="steps-heading">
-        <Reveal>
-          <h2 id="steps-heading" className={styles.heading}>
-            Kako se včlaniš?
-          </h2>
+        <Reveal delay={0.15}>
+          <div className={styles.apply}>
+            <p className={styles.applyText}>Imaš oboje? Super, si skoraj notri!</p>
+            <div className={styles.applyActions}>
+              <ButtonLink label="Izpolni prijavnico" href={membershipApplyUrl} external />
+              <HandwrittenNote text="to ni težko" arrow="none" tone="red" tilt={-4} />
+            </div>
+          </div>
         </Reveal>
-        <MembershipSteps steps={membershipSteps} />
-        <div className={styles.stepsCta}>
-          <ButtonLink label="Izpolni prijavnico" href={membershipApplyUrl} external />
-        </div>
       </Band>
 
       <Band tone="dark" labelledBy="benefits-heading">

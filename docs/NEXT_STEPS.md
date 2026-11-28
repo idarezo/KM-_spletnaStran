@@ -22,7 +22,7 @@ na Sanity omejen na to datoteko.
 `PageHero`, `AnimatedHeading`, `Reveal`, `Band`, `StickerLabel`, `HandwrittenNote`,
 `CTASection`, `ButtonLink`, `CategoryFilter` (+ `FilterItem`), `PolaroidFrame`.
 Drugi: `EventRow`/`EventRowLink`, `NewsRow`/`NewsRowLink`, `ProjectTile`, `ProjectGrid`,
-`TeamMemberCard`, `MembershipSteps`, `ContactForm`.
+`TeamMemberCard`, `ContactForm`.
 
 Žetoni barv so v `src/app/globals.css` (`--color-*`). Prehod med stranmi je CSS (`src/app/template.tsx`).
 
