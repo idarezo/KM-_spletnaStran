@@ -39,12 +39,15 @@ body {
  */
 :root {
   --color-primary: #eb1c38; /* primarna KMŠ rdeča */
+  --color-burgundy-pastel: #f1d5d9; /* svetel bordo odtenek (oblački, obrisi na temnem) */
+  --color-burgundy-soft: #a84d60; /* mehkejša bordo za drobne poudarke */
   --color-burgundy: #750e1c; /* temna burgundska (glava, temni poudarki) */
   /* Hover vrstic novic: nežna prosojna siva na temni podlagi. */
   --color-row-hover: rgba(255, 255, 255, 0.09);
   /* Hover vrstic dogodkov: svetlo siva, prosojna (na kremni da toplo svetlo sivo); besedila ostanejo temna. */
   --color-event-hover: rgba(24, 24, 24, 0.09);
   --color-cream: #f4f0e9;
+  --color-cream-deep: #eee4d0; /* toplejša krema (trak za aktiviste) */
   --color-ink: #181818;
   --color-muted: #4a4a4a;
   /* Temna podlaga novičnika in noge (enaka, da se združita brez šiva). */

@@ -1,149 +1,348 @@
-/* Gumb za prijavo in rokopisni zapis ob njem (na ozkih zaslonih zapis pade pod gumb). */
-.applyActions {
+/* Povezavi v uvodu: skok na enega od obeh trakov. */
+.jump {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 1.5rem 2rem;
+  gap: 0.75rem 1.75rem;
 }
 
-.heading {
-  font-size: clamp(1.75rem, 4.2vw, 3.5rem);
-  letter-spacing: -0.02em;
-  line-height: 0.95;
+.jumpLink {
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 3px;
+  text-transform: uppercase;
+  text-underline-offset: 0.3em;
+}
+
+.jumpLink:hover {
+  color: var(--color-burgundy);
+}
+
+.jumpLink:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* Dva trakova čez celotno širino, eden pod drugim. */
+.ribbons {
+  display: grid;
+  gap: clamp(3rem, 6vw, 5rem);
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(3.5rem, 7vw, 6rem);
+}
+
+/*
+ * Trak: poševno odrezana barvna podlaga (nagnjena je samo podlaga v ::before, besedilo ostane
+ * ravno). isolation drži podlago za vsebino, a nad ozadjem strani.
+ */
+.ribbon {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--page-gutter);
+  scroll-margin-top: calc(var(--header-height) + 2rem);
+}
+
+.ribbon::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--ribbon-bg);
+  transform: skewY(var(--ribbon-skew));
+}
+
+/* Trak 1: bordo, nagnjen v eno smer. */
+.member {
+  --ribbon-bg: var(--color-burgundy);
+  --ribbon-skew: var(--scroll-skew, -1.5deg); /* med drsenjem ga nastavlja SkewGroup */
+  --ribbon-accent: var(--color-yellow);
+  --ribbon-line: rgba(255, 255, 255, 0.25);
+
+  color: var(--color-white);
+}
+
+/* Trak 2: kremen, nagnjen enako kot prvi (robova med njima sta vzporedna). */
+.activist {
+  --mega-width: 7rem;
+  --ribbon-bg: var(--color-cream-deep);
+  --ribbon-skew: var(--scroll-skew, -1.5deg);
+  --ribbon-accent: var(--color-burgundy);
+  --ribbon-line: rgba(24, 24, 24, 0.25);
+
+  color: var(--color-ink);
+}
+
+/* Zmanjšano gibanje: trakova imata stalen nagib. */
+@media (prefers-reduced-motion: reduce) {
+  .member,
+  .activist {
+    --ribbon-skew: -1.5deg;
+  }
+}
+
+/* Na ozkih zaslonih je pod vsebino prostor za megafona. */
+.ribbon.activist {
+  padding-bottom: calc(var(--mega-width) * 1.49 - 1rem);
+}
+
+/*
+ * Okno s slikami (disco krogla, megafona, roka) je nagnjeno enako kot trak, zato jih odreže prav
+ * rob traku. Slike so nagnjene nazaj, da ostanejo ravne.
+ */
+.cutouts {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: skewY(var(--ribbon-skew));
+}
+
+.megaphone {
+  position: absolute;
+  bottom: -2rem;
+  left: var(--page-gutter);
+  width: var(--mega-width);
+  height: auto;
+  transform: skewY(calc(-1 * var(--ribbon-skew)));
+}
+
+/* Roka, ki kaže na gumb: samo na namizju. */
+.hand {
+  display: none;
+}
+
+/* Prvi trak leži nad drugim, da mačkove tace segajo čez spodnji rob. */
+.member {
+  z-index: 1;
+}
+
+/*
+ * Maček »kuka« čez spodnji rob prvega traku. Okno (perch) je nagnjeno enako kot trak, a se ne
+ * odreže, zato njegov spodnji rob sovpada z robom traku, tace pa visijo čez. Slika je nagnjena
+ * nazaj in zasukana tako, da se rob mačkovega telesa ujema z nagibom roba traku. Točka na robu
+ * telesa (42,5 % širine, 79,9 % višine) je vrtišče in leži točno na robu traku.
+ */
+.perch {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  transform: skewY(var(--ribbon-skew));
+}
+
+.cat {
+  --cat-width: 16.25rem; /* širina */
+  --cat-left: 3.5rem; /* od levega roba traku */
+  --cat-bottom: calc(var(--cat-width) * -0.139); /* telo na robu; bolj negativno = nižje */
+  --cat-rotate: calc(var(--ribbon-skew) - 1.58deg); /* zasuk: sledi nagibu roba */
+
+  position: absolute;
+  bottom: var(--cat-bottom);
+  left: var(--cat-left);
+  width: var(--cat-width);
+  height: auto;
+  pointer-events: none;
+  transform: skewY(calc(-1 * var(--ribbon-skew))) rotate(var(--cat-rotate));
+  transform-origin: 42.5% 79.9%;
+}
+
+/*
+ * Disco krogla v zgornjem desnem kotu prvega traku. ROČNA NASTAVITEV spodaj (širina in položaj);
+ * vrednosti za namizje so v bloku @media na dnu. Zgornji del krogle je skrit nad robom traku:
+ * --disco-visible pove, koliko je sega navzdol, zato lahko širino spreminjaš, ne da bi zakrila
+ * besedilo. --disco-visible mora ostati manjši od 1,1-kratne širine, sicer se pokaže rezan rob.
+ */
+.disco {
+  --disco-width: 15rem; /* širina na tablici (768–1023 px) */
+  --disco-visible: 16rem; /* kako globoko sega v trak */
+  --disco-right: 0rem;
+
+  position: absolute;
+  top: calc(var(--disco-visible) - var(--disco-width) * 1.13);
+  right: var(--disco-right);
+  display: none;
+  width: var(--disco-width);
+  height: auto;
+  pointer-events: none;
+  transform: skewY(calc(-1 * var(--ribbon-skew)));
+}
+
+/* Na telefonu bi krogla prekrila besedilo, zato se pokaže šele od 768 px. */
+@media (min-width: 48rem) {
+  .disco {
+    display: block;
+  }
+}
+
+.tag {
+  color: var(--ribbon-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
-/* Kontrolni seznam pogojev: na ozkih zaslonih drug pod drugim, širše drug ob drugem. */
-.conditions {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  margin-top: clamp(1.25rem, 3vw, 2rem);
+.heading {
+  margin-top: 0.75rem;
+  font-size: clamp(2.5rem, 4.6vw, 4.75rem);
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.lead {
+  max-width: 30rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  line-height: 1.55;
+}
+
+.subheading {
+  color: var(--ribbon-accent);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.list + .subheading {
+  margin-top: 2rem;
+}
+
+.text {
+  max-width: 34rem;
+  margin-top: 0.6rem;
+  line-height: 1.6;
+}
+
+.list {
+  margin-top: 0.5rem;
   list-style: none;
 }
 
-.condition {
-  padding-top: 1.25rem;
-  border-top: 2px solid var(--color-ink);
+.listItem {
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--ribbon-line);
+  line-height: 1.5;
 }
 
-.conditionInner {
+.listItem:last-child {
+  border-bottom: 0;
+}
+
+.action {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
   gap: 1rem;
 }
 
-/* Ročno narisana kljukica (okrasna, DrawnStroke); vsaka ima svoj nagib in velikost. */
-.conditionInner .check {
-  position: relative;
-  flex: none;
-  width: 3.2rem;
-  height: 3.2rem;
-  margin-top: -0.65rem;
-  color: var(--color-primary);
-}
-
-.condition:nth-child(1) .check {
-  transform: rotate(-6deg);
-}
-
-.condition:nth-child(2) .check {
-  width: 2.85rem;
-  height: 2.85rem;
-  margin-top: -0.4rem;
-  transform: rotate(4deg);
-}
-
-.conditionTitle {
-  font-size: clamp(1.4rem, 2.8vw, 2.2rem);
-  letter-spacing: -0.01em;
-  line-height: 1;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-}
-
-.conditionText {
-  max-width: 26rem;
-  margin-top: 0.6rem;
-  color: var(--color-muted);
-  font-size: 1.1rem;
-  line-height: 1.5;
-}
-
-.apply {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-  margin-top: clamp(1.75rem, 4vw, 2.75rem);
-}
-
-.applyText {
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+.invite {
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
   font-weight: 700;
   line-height: 1.2;
 }
 
-@media (min-width: 48rem) {
-  .conditions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.action .text {
+  margin-top: 0;
 }
 
-.benefitsLead {
-  max-width: 36rem;
-  margin-top: 1rem;
-  color: #b0b0b0;
-  font-size: 1.1rem;
-  line-height: 1.5;
-}
-
-.examples {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: clamp(1.25rem, 3vw, 2rem);
-  margin-top: clamp(1.25rem, 3vw, 2rem);
-  list-style: none;
-}
-
-.example {
-  padding-top: 1rem;
-  border-top: 1px solid #2c2c2c;
-}
-
-.example p {
-  margin-top: 0.75rem;
-  font-size: 1.15rem;
-  line-height: 1.5;
-}
-
-.fee {
-  max-width: 36rem;
-  margin-top: clamp(1.5rem, 4vw, 2.5rem);
-  color: #b0b0b0;
+.small {
+  max-width: 24rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
 }
 
 .mailLink {
-  color: var(--color-white);
+  color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--color-primary);
+  text-decoration-color: var(--ribbon-accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.25em;
 }
 
-.mailLink:hover {
-  color: var(--color-yellow);
-}
-
 .mailLink:focus-visible {
-  outline: 3px solid var(--color-white);
+  outline: 3px solid var(--ribbon-accent);
   outline-offset: 4px;
 }
 
-/* Obrobljene črke v slogu objav KMŠ (samo ta naslov na temnem pasu). */
-.outline {
-  color: transparent;
-  /* Več razmika, da se obrobe sosednjih črk ne prekrivajo. */
-  letter-spacing: 0.015em;
-  -webkit-text-stroke: 0.028em var(--color-white);
+/* Namizje: naslov | vsebina | poziv, v eni vrsti vzdolž traku. */
+@media (min-width: 64rem) {
+  .ribbon {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3fr);
+    align-items: center;
+  }
+
+  .perch {
+    display: block;
+  }
+
+  /* Višina prvega traku: pri nižjem bi se naslov desnega stolpca znašel pod disco kroglo. */
+  .ribbon.member {
+    min-height: 30.5rem;
+  }
+
+  /* Namizje: --disco-visible nad približno 6.8rem prekrije besedilo desnega stolpca. */
+  .disco {
+    --disco-width: 13.75rem;
+    --disco-visible: 6.8rem;
+  }
+
+  /*
+   * Aktivisti: megafona | naslov | seznam | poziv, v eni vrsti. Slika je v svojem stolpcu in je
+   * dovolj majhna, da višine traku ne določa ona, ampak besedilo.
+   */
+  .ribbon.activist {
+    --mega-width: clamp(9rem, 15vw, 15rem);
+
+    grid-template-columns: var(--mega-width) minmax(0, 3.6fr) minmax(0, 4.2fr) minmax(0, 3.5fr);
+    grid-template-areas: ". intro activities action";
+    column-gap: clamp(1.75rem, 2.8vw, 3rem);
+    /* Spodnji rob se proti desni dvigne: dodatek pusti prostor za roko pod besedilom. */
+    padding-bottom: calc(clamp(2.5rem, 5vw, 4.5rem) + 2.6vw);
+  }
+
+  .intro {
+    grid-area: intro;
+  }
+
+  .activities {
+    grid-area: activities;
+  }
+
+  .activist .action {
+    grid-area: action;
+  }
+
+  .activist .listItem {
+    padding-block: 0.55rem;
+  }
+
+  /*
+   * ROČNA NASTAVITEV ROKE. Negativen odmik potisne sliko čez rob traku (tam jo trak odreže).
+   * Zasuk je okoli konice prsta, zato konica pri tem ostane na mestu.
+   */
+  .hand {
+    --hand-width: clamp(9rem, 15.5vw, 15rem); /* širina */
+    --hand-right: -5.5rem; /* od desnega roba: manj negativno = roka bolj levo */
+    --hand-bottom: -4.25rem; /* od spodnjega roba: manj negativno = roka višje */
+    --hand-rotate: 20deg; /* večji kot = prst kaže bolj navzgor */
+
+    position: absolute;
+    right: var(--hand-right);
+    bottom: var(--hand-bottom);
+    display: block;
+    width: var(--hand-width);
+    height: auto;
+    pointer-events: none;
+    transform: skewY(calc(-1 * var(--ribbon-skew))) rotate(var(--hand-rotate));
+    transform-origin: 2% 5%;
+  }
 }

@@ -10,6 +10,13 @@ const ENDPOINT = "https://api.web3forms.com/submit";
  */
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 const TIMEOUT_MS = 15000;
+/** Koliko časa je viden oblaček o uspešni prijavi (ujema se z animacijo v CSS). */
+const TOAST_MS = 5000;
+/**
+ * Preizkusni način: samo v razvoju (npm run dev) in samo brez ključa obrazec pokaže uspeh, ne da
+ * bi kaj poslal. Na objavljeni strani je vedno izklopljen, da nihče ne misli, da je prijavljen.
+ */
+const PROTOTYPE = process.env.NODE_ENV === "development" && !ACCESS_KEY;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type Status = "idle" | "invalid" | "sending" | "success" | "error";
@@ -33,15 +40,25 @@ export function NewsletterForm({ variant = "default" }: NewsletterFormProps) {
   const noteId = `${id}-note`;
   const messageId = `${id}-message`;
   const inputRef = useRef<HTMLInputElement>(null);
-  const messageRef = useRef<HTMLDivElement>(null);
+  const toastRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
 
-  // Po oddaji fokus tipkovnice ne sme izginiti (gumb je bil onemogočen oziroma obrazec odstranjen).
+  // Po oddaji fokus tipkovnice ne sme izginiti (gumb je bil onemogočen). Oblaček o uspehu po
+  // petih sekundah zbledi in izgine.
   useEffect(() => {
-    if (status === "success") messageRef.current?.focus({ preventScroll: true });
     if (status === "error") inputRef.current?.focus({ preventScroll: true });
+    if (status !== "success") return;
+
+    toastRef.current?.focus({ preventScroll: true });
+    const timer = window.setTimeout(() => setStatus("idle"), TOAST_MS);
+    return () => window.clearTimeout(timer);
   }, [status]);
+
+  function succeed() {
+    setEmail("");
+    setStatus("success");
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -56,7 +73,14 @@ export function NewsletterForm({ variant = "default" }: NewsletterFormProps) {
 
     // Honeypot: ljudje ga ne vidijo; če je označen, gre za robota in ničesar ne pošljemo.
     if (new FormData(event.currentTarget).get("botcheck")) {
-      setStatus("success");
+      succeed();
+      return;
+    }
+
+    if (PROTOTYPE) {
+      setStatus("sending");
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      succeed();
       return;
     }
 
@@ -80,74 +104,76 @@ export function NewsletterForm({ variant = "default" }: NewsletterFormProps) {
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
       const result: { success?: boolean } = await response.json();
-      setStatus(response.ok && result.success ? "success" : "error");
+      if (response.ok && result.success) succeed();
+      else setStatus("error");
     } catch {
       setStatus("error");
     }
   }
 
-  const message =
-    status === "success"
-      ? "Super, si na seznamu! 🎉"
-      : status === "error"
-        ? "Ups, nekaj je šlo narobe. Poskusi znova."
-        : status === "invalid"
-          ? "Vpiši veljaven e-naslov, npr. ime@primer.si."
-          : "";
+  const problem =
+    status === "error"
+      ? "Ups, nekaj je šlo narobe. Poskusi znova."
+      : status === "invalid"
+        ? "Vpiši veljaven e-naslov, npr. ime@primer.si."
+        : "";
 
   return (
     <div className={`${styles.wrap} ${variant === "compact" ? styles.compact : ""}`}>
-      {status !== "success" ? (
-        <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          <div className={styles.row}>
-            <label htmlFor={emailId} className={styles.srOnly}>
-              E-naslov za novice
-            </label>
-            <input
-              suppressHydrationWarning
-              ref={inputRef}
-              id={emailId}
-              className={styles.input}
-              type="email"
-              name="email"
-              autoComplete="email"
-              inputMode="email"
-              placeholder="tvoj@email.si"
-              required
-              value={email}
-              onChange={(event) => {
-                setEmail(event.target.value);
-                if (status === "invalid" || status === "error") setStatus("idle");
-              }}
-              aria-invalid={status === "invalid"}
-              aria-describedby={`${noteId} ${messageId}`}
-            />
-            <button suppressHydrationWarning type="submit" className={styles.button} disabled={status === "sending"}>
-              {status === "sending" ? "Pošiljam…" : "Pošlji mi novice!"}
-            </button>
-          </div>
+      <form className={styles.form} onSubmit={handleSubmit} noValidate>
+        <div className={styles.row}>
+          <label htmlFor={emailId} className={styles.srOnly}>
+            E-naslov za novice
+          </label>
           <input
             suppressHydrationWarning
-            type="checkbox"
-            name="botcheck"
-            className={styles.honeypot}
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
+            ref={inputRef}
+            id={emailId}
+            className={styles.input}
+            type="email"
+            name="email"
+            autoComplete="email"
+            inputMode="email"
+            placeholder="tvoj@email.si"
+            required
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              if (status !== "idle" && status !== "sending") setStatus("idle");
+            }}
+            aria-invalid={status === "invalid"}
+            aria-describedby={`${noteId} ${messageId}`}
           />
-          <p id={noteId} className={styles.note}>
-            Pišemo največ enkrat na mesec. Odjava kadarkoli.
-          </p>
-        </form>
-      ) : null}
+          <div className={styles.buttonWrap}>
+            <button suppressHydrationWarning type="submit" className={styles.button} disabled={status === "sending"}>
+              {/* Oba napisa sta v isti celici (neaktivni je neviden), zato se velikost gumba ne spremeni. */}
+              <span className={status === "sending" ? styles.hiddenLabel : undefined}>Pošlji mi novice!</span>
+              <span className={status === "sending" ? undefined : styles.hiddenLabel}>Pošiljam…</span>
+            </button>
 
-      {/* Območje obstaja ves čas, da bralniki zaslona zaznajo novo sporočilo. */}
-      <div ref={messageRef} id={messageId} role="status" aria-live="polite" tabIndex={-1} className={styles.status}>
-        {message ? (
-          <p className={`${styles.message} ${status === "success" ? styles.success : styles.failure}`}>
-            {message}
-          </p>
-        ) : null}
+            {/* Oblaček o uspehu pod gumbom; območje obstaja ves čas, da ga bralniki zaslona zaznajo. */}
+            <div ref={toastRef} role="status" aria-live="polite" tabIndex={-1} className={styles.toastArea}>
+              {status === "success" ? <p className={styles.toast}>Uspešno ste prijavljeni!</p> : null}
+            </div>
+          </div>
+        </div>
+        <input
+          suppressHydrationWarning
+          type="checkbox"
+          name="botcheck"
+          className={styles.honeypot}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
+        <p id={noteId} className={styles.note}>
+          Pišemo največ enkrat na mesec. Odjava kadarkoli.
+        </p>
+      </form>
+
+      {/* Napake ostanejo vidne pod obrazcem. */}
+      <div id={messageId} role="status" aria-live="polite">
+        {problem ? <p className={styles.failure}>{problem}</p> : null}
       </div>
     </div>
   );

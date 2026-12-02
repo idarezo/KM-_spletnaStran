@@ -20,5 +20,14 @@
     --cta-heading-size: clamp(2.25rem, 4.6vw, 4.75rem);
 
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    /*
+     * Barvi obeh blokov nariše en sam preliv, enako kot poševno mejo razdelka z novicami
+     * (--cta-edge). Tako se navpična meja natančno ujema tudi pri lihih širinah in povečavah.
+     */
+    background: linear-gradient(90deg, var(--color-burgundy) 50%, var(--color-primary) 50%);
+  }
+
+  .pair > section {
+    background: transparent;
   }
 }

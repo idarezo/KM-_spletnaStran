@@ -95,7 +95,7 @@
  * počasno drsenje (ena zanka ~140 s).
  */
 .breaking {
-  --marquee-height: 3.5rem;
+  --marquee-height: 2.75rem;
   --marquee-duration: 140s;
 
   z-index: auto;
@@ -115,7 +115,7 @@
 
 @media (min-width: 768px) {
   .breaking {
-    --marquee-height: 4.75rem;
+    --marquee-height: 3.7rem;
   }
 }
 

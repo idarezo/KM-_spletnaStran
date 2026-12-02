@@ -13,10 +13,21 @@ export const membershipConditions = [
   { title: "Potrdilo o vpisu", text: "Študiraš ali obiskuješ srednjo šolo." },
 ] as const;
 
+/**
+ * Kaj lahko počnejo aktivisti (stran /clanstvo, »Postani aktivist«). Po navodilih KMŠ in uradni
+ * strani https://www.klub-kms.si/clani/ (organizacija, foto, video, marketing, oblikovanje,
+ * izkušnje).
+ */
+export const activistActivities = [
+  "Sodeluješ pri organizaciji dogodkov in projektov.",
+  "Pomagaš pri promociji, družbenih omrežjih ter foto in video vsebinah.",
+  "Spoznaš nove ljudi in dobiš praktične izkušnje.",
+] as const;
+
 /** Primeri članskih ugodnosti, ki izhajajo iz podatkov o dogodkih KMŠ (ne popoln seznam). */
 export const membershipExamples = [
-  "Delavnica sito in lino tiska (26. 11. 2026) je za člane brezplačna.",
-  "Za člane je bila vstopnica za aFTeR (20. 11. 2026) 8 €.",
+  "Brezplačne delavnice, npr. sito in lino tisk.",
+  "Cenejše vstopnice za zabave, npr. aFTeR.",
 ] as const;
 
 /**
