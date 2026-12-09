@@ -16,6 +16,22 @@
   color: var(--color-ink);
 }
 
+/*
+ * Tekstura zmečkanega papirja: kremni prekrivni sloj (~55 %) ohrani teksturo subtilno, da rokopisni
+ * napis ostane čitljiv. cover + center: slika se na telefonu ne razteguje in ne ponavlja.
+ */
+.cream.paper {
+  background-color: var(--color-cream);
+  background-image:
+    linear-gradient(rgb(244 240 233 / 0.55), rgb(244 240 233 / 0.55)),
+    url("/images/news/paper-texture.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  /* Več višine, da se tekstura vidi. */
+  min-height: clamp(20rem, 42vw, 30rem);
+}
+
 .dark {
   background: #141414;
   color: var(--color-white);

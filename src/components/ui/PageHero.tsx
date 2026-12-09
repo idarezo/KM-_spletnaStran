@@ -25,6 +25,8 @@ interface PageHeroProps {
   echo?: boolean;
   /** Ročno narisana podčrtava pod zadnjo besedo naslova. */
   underline?: boolean;
+  /** Ozadje s teksturo zmečkanega papirja (le za kremni ton), z rahlim kremnim prekrivnim slojem. */
+  paper?: boolean;
 }
 
 /**
@@ -40,6 +42,7 @@ export function PageHero({
   compact = false,
   echo = false,
   underline = false,
+  paper = false,
 }: PageHeroProps) {
   const text = (
     <>
@@ -50,7 +53,7 @@ export function PageHero({
 
   return (
     <section
-      className={`${styles.hero} ${styles[tone]} ${decoration ? styles.hasDecoration : ""} ${compact ? styles.compact : ""} ${underline ? styles.underlined : ""}`}
+      className={`${styles.hero} ${styles[tone]} ${decoration ? styles.hasDecoration : ""} ${compact ? styles.compact : ""} ${underline ? styles.underlined : ""} ${paper ? styles.paper : ""}`}
     >
       <div className={styles.titleWrap}>
         {echo ? (
