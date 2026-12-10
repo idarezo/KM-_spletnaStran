@@ -106,6 +106,11 @@ b {
   font-weight: inherit;
 }
 
+/* Sidra (#...) se ustavijo pod lepljivo glavo. :where = brez teže, posamezni razdelki lahko določijo več. */
+:where([id]) {
+  scroll-margin-top: var(--header-height);
+}
+
 main {
   flex: 1;
   width: 100%;

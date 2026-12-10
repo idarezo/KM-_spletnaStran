@@ -1,13 +1,8 @@
 /*
- * Lepljiva (sticky) glava z belim besedilom in rumenim poudarkom; vedno NAD vsebino
- * (z-index 1000), zato nobena fotografija ne prekrije logotipa, menija ali gumba.
- *  - Glava je ves čas enako velika. Na vrhu strani je prosojna: burgundski pas za njo je del
- *    ozadja strani (globals.css, body), zato fotografije kolaža segajo vanj in niso odrezane.
- *    Po pomiku (.stuck) dobi polno barvo, kasneje še mehko rdečo senco.
+ * Lepljiva (sticky) glava: vedno vidna na vrhu, ves čas enako visoka (--header-height, globals.css)
+ * in polne burgundske barve. Vsebina strani se začne pod njo, zato je ne prekriva.
  */
 .header {
-  /* --header-height je globalna (globals.css); vrstica je enako visoka na vrhu in med drsenjem. */
-  --bar-height: var(--header-height);
   --ink: #181818;
   --cream: #f4f0e9;
 
@@ -16,8 +11,6 @@
   z-index: 1000;
   height: var(--header-height);
   color: #fff;
-  /* Okvir ne sprejema klikov; vrstica (.inner) jih. Tako zmanjšana glava ne blokira vsebine pod njo. */
-  pointer-events: none;
 }
 
 .inner {
@@ -26,17 +19,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  height: var(--bar-height);
+  height: var(--header-height);
   padding-inline: var(--page-gutter);
-  /* Na vrhu prosojna (za njo je enako obarvan pas), zato fotografije kolaža lebdijo nad njo. */
-  background-color: transparent;
-  pointer-events: auto;
-  transition: background-color 0.4s ease-in-out;
-}
-
-/* Polna barva po pomiku in ob odprtem mobilnem meniju. */
-.stuck .inner,
-.inner:has(.panelOpen) {
   background-color: var(--color-burgundy);
 }
 
@@ -51,13 +35,11 @@
   box-shadow: 0 10px 24px -6px rgba(235, 28, 56, 0.4);
   opacity: 0;
   pointer-events: none;
-  /* Izginjanje (pri vračanju na vrh) je hitrejše, da senca ne obvisi na bordo pasu. */
-  transition: opacity 0.15s ease-out;
+  transition: opacity 0.3s ease;
 }
 
 .scrolled .inner::after {
   opacity: 1;
-  transition: opacity 0.4s ease-in-out;
 }
 
 .logo {
@@ -107,7 +89,7 @@
   content: "";
   position: absolute;
   right: 0;
-  bottom: 0;
+  bottom: 2px;
   left: 0;
   height: 3px;
   background: var(--color-primary);
@@ -226,7 +208,7 @@
  */
 .panel {
   position: fixed;
-  top: var(--bar-height);
+  top: var(--header-height);
   right: 0;
   bottom: 0;
   left: 0;
@@ -305,7 +287,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .inner,
   .inner::after,
   .link,
   .link::after,

@@ -8,10 +8,9 @@
   --unit: clamp(9rem, 14vw, 20rem); /* osnovna širina kartice */
 
   /*
-   * Zgornji odmik: najvišje fotografije le rahlo segajo v glavo (v prosti pas pod menijem),
-   * zato lebdijo nad njo, ne prekrijejo pa povezav in gumba. Raste z velikostjo kartic.
+   * Zgornji odmik: fotografije se začnejo pod glavo, da jih ta ne odreže. Raste z velikostjo kartic.
    */
-  --top-offset: calc(var(--unit) * 0.14);
+  --top-offset: calc(var(--unit) * 0.22);
 
   position: absolute;
   inset: var(--top-offset) 0 0;
@@ -22,6 +21,6 @@
 @media (max-width: 767px) {
   .collage {
     --unit: clamp(8rem, 36vw, 12rem);
-    --top-offset: calc(var(--unit) * 0.13);
+    --top-offset: calc(var(--unit) * 0.2);
   }
 }
