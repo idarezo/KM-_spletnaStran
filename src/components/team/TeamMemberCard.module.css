@@ -112,3 +112,13 @@
     transform: rotate(var(--tilt, 0deg));
   }
 }
+
+/* Telefon in tablica: dovolj velika tarča za prst (vsaj 44 px). */
+@media (max-width: 63.99rem) {
+  .email {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}

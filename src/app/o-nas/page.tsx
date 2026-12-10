@@ -59,6 +59,7 @@ export default async function AboutPage() {
               src="/images/hero/kms-06.jpg"
               alt="Navdušeno občinstvo na koncertu"
               caption="Koncert"
+              priority
               tilt={-4}
               className={styles.polaroidA}
             />
@@ -66,6 +67,7 @@ export default async function AboutPage() {
               src="/images/hero/kms-02.jpg"
               alt="Skupina študentov v telovadnici"
               caption="Skupaj"
+              priority
               tilt={5}
               className={styles.polaroidB}
             />

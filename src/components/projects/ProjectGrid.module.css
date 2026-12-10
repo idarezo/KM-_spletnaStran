@@ -29,3 +29,12 @@
     margin-top: clamp(0.75rem, 2vw, 1.5rem);
   }
 }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

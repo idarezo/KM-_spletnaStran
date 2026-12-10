@@ -1,5 +1,3 @@
-import type { MembershipBenefit } from "@/types/content";
-
 /**
  * Preverjeni podatki o včlanitvi (uradna stran https://www.klub-kms.si/postani-nas-clan/,
  * pregledano 22. 11. 2026). Članarina in popoln seznam ugodnosti na uradni strani nista navedena,
@@ -82,25 +80,3 @@ export const membershipHighlights = [
     },
   },
 ] as const;
-
-// VZORČNI PODATKI – prave ugodnosti članstva bodo dodane pozneje.
-export const membershipBenefits: MembershipBenefit[] = [
-  {
-    id: "ugodnost-1",
-    title: "Primer ugodnosti 1",
-    description: "Opis vzorčne ugodnosti članstva.",
-    isPlaceholder: true,
-  },
-  {
-    id: "ugodnost-2",
-    title: "Primer ugodnosti 2",
-    description: "Opis vzorčne ugodnosti članstva.",
-    isPlaceholder: true,
-  },
-  {
-    id: "ugodnost-3",
-    title: "Primer ugodnosti 3",
-    description: "Opis vzorčne ugodnosti članstva.",
-    isPlaceholder: true,
-  },
-];

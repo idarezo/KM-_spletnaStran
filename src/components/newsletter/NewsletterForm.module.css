@@ -171,15 +171,6 @@
   }
 }
 
-/* Honeypot: izven pogleda, nedosegljiv s tipkovnico in skrit bralnikom. */
-.honeypot {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
 .srOnly {
   position: absolute;
   width: 1px;
@@ -282,5 +273,15 @@
   .button:hover,
   .button:focus-visible {
     transform: none;
+  }
+}
+
+/* Telefon in tablica: dovolj velika tarča za prst (vsaj 44 px). */
+@media (max-width: 63.99rem) {
+  .button,
+  .compact .button,
+  .compact .input,
+  .input {
+    min-height: 2.75rem;
   }
 }

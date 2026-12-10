@@ -2,7 +2,6 @@ import { CategoryFilter, FilterItem } from "@/components/ui/CategoryFilter";
 import { Reveal } from "@/components/ui/Reveal";
 import type { ClubEvent } from "@/types/content";
 import { todayIso } from "@/lib/eventStatus";
-import { BoardLayers } from "./BoardLayers";
 import { ComingSoonSection } from "./ComingSoonSection";
 import { EventsBoard } from "./EventsBoard";
 import boardStyles from "./EventsBoard.module.css";
@@ -45,7 +44,8 @@ export function EventsIndex({ upcoming, past }: EventsIndexProps) {
           <>
             {upcoming.length > 0 ? (
               <section aria-labelledby="upcoming-heading" className={boardStyles.board}>
-                <BoardLayers />
+                {/* Svetel sloj čez les (okras). */}
+                <span className={boardStyles.shade} aria-hidden="true" />
                 <Reveal>
                   <h2 id="upcoming-heading" className={boardStyles.heading}>
                     Prihajajoči dogodki

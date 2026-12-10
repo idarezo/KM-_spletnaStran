@@ -4,7 +4,6 @@ import { Band } from "@/components/ui/Band";
 import { HandwrittenNote } from "@/components/ui/HandwrittenNote";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
-import { StickerLabel } from "@/components/ui/StickerLabel";
 import { siteConfig, socialLinks, youtubeUrl } from "@/data/site";
 import styles from "./page.module.css";
 
@@ -72,11 +71,8 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <div className={styles.formHeader}>
+            <div id="ideja" className={styles.formHeader}>
               <h2 className={styles.heading}>Piši nam</h2>
-              <StickerLabel variant="yellow" tilt={3}>
-                Prototip
-              </StickerLabel>
             </div>
             <HandwrittenNote text="odgovorimo čim prej" arrow="down" tone="red" tilt={-3} />
             <ContactForm />

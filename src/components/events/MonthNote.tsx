@@ -1,5 +1,6 @@
 import { HandwrittenNote } from "@/components/ui/HandwrittenNote";
 import { handwriting } from "@/fonts/handwriting";
+import { todayIso } from "@/lib/eventStatus";
 import type { ClubEvent } from "@/types/content";
 import styles from "./MonthNote.module.css";
 
@@ -38,9 +39,7 @@ function eventsWord(count: number): string {
  */
 export function MonthNote({ events }: { events: ClubEvent[] }) {
   // "YYYY-MM"
-  const month = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Ljubljana" })
-    .format(new Date())
-    .slice(0, 7);
+  const month = todayIso().slice(0, 7);
   const monthEvents = events.filter((event) => event.kind !== "project" && event.date?.startsWith(month));
   const total = monthEvents.length;
   if (total === 0) return null;

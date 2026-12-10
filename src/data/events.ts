@@ -54,7 +54,7 @@ export const events: ClubEvent[] = [
     slug: "utrinek-pravljice",
     title: "Utrinek pravljice",
     summary: "Pridi na kuhančka in pomagaj zbrati denar za rejniške družine. Zvečer sledi koncert v božični Pisarni.",
-    description: "Pred Pisarno bomo kuhali kuhano vino in čaj ter zbirali prispevke za rejniške družine. Ob 20.00 sledi koncert v božični Pisarni.",
+    description: "Od 17.00 bomo pred Pisarno kuhali kuhano vino in čaj ter zbirali prispevke za rejniške družine. Ob 20.00 sledi koncert v božični Pisarni.",
     date: "2026-12-18",
     time: "17:00",
     location: "Pisarna, Vetrinjska 30",

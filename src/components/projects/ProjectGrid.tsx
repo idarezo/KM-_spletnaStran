@@ -12,6 +12,8 @@ const RATIOS = ["wide", "tall", "square", "wide"] as const;
  */
 export function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
+    <>
+    <h2 className={styles.srOnly}>Vsi projekti</h2>
     <ul className={styles.grid}>
       {projects.map((project, index) => {
         const tile = (
@@ -25,5 +27,6 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
         );
       })}
     </ul>
+    </>
   );
 }

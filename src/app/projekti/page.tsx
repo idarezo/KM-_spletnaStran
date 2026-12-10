@@ -37,7 +37,7 @@ export default async function ProjectsPage() {
       <CTASection
         title="Imaš idejo za nov projekt?"
         text="KMŠ ustvarjamo skupaj. Piši nam ali se včlani in pridi poleg!"
-        primary={{ label: "Piši nam", href: "/kontakt" }}
+        primary={{ label: "Piši nam", href: "/kontakt#ideja" }}
         secondary={{ label: "Postani član", href: "/clanstvo" }}
       />
     </>

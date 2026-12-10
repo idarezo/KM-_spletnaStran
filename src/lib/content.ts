@@ -5,7 +5,6 @@
  */
 import { events } from "@/data/events";
 import { heroPhotos } from "@/data/heroPhotos";
-import { membershipBenefits } from "@/data/membership";
 import { news } from "@/data/news";
 import { projects } from "@/data/projects";
 import { teamMembers } from "@/data/team";
@@ -13,7 +12,6 @@ import { getEventStatus, todayIso } from "@/lib/eventStatus";
 import type {
   ClubEvent,
   HeroPhoto,
-  MembershipBenefit,
   NewsArticle,
   Project,
   TeamMember,
@@ -103,8 +101,4 @@ export async function getNewsBySlug(slug: string): Promise<NewsArticle | undefin
 
 export async function getTeamMembers(): Promise<TeamMember[]> {
   return teamMembers;
-}
-
-export async function getMembershipBenefits(): Promise<MembershipBenefit[]> {
-  return membershipBenefits;
 }

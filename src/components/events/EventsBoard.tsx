@@ -154,6 +154,8 @@ export function EventsBoard({ events }: { events: ClubEvent[] }) {
                     fill
                     // Slika je ležeča, izrez pa pokončen, zato mora biti širša od listka.
                     sizes="360px"
+                    // Prvi listki so vidni takoj, zato se ne nalagajo leno.
+                    loading={index < 4 ? "eager" : "lazy"}
                     className={styles.image}
                   />
                 </span>

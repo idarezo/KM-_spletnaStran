@@ -40,3 +40,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# izvorne grafike in originalne fotografije (ostanejo samo lokalno)
+/grafike/
+/newsPaper.jpg
+/comingSoon.jpg.jpg

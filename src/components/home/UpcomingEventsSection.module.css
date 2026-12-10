@@ -92,3 +92,13 @@
   outline: 3px solid #181818;
   outline-offset: 4px;
 }
+
+/* Telefon in tablica: dovolj velika tarča za prst (vsaj 44 px). */
+@media (max-width: 63.99rem) {
+  .allLink {
+    display: inline-flex;
+    align-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}

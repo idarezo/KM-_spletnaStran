@@ -7,7 +7,7 @@ import styles from "./ParticipationSection.module.css";
 
 /**
  * Desni pozivni blok pod Pisarno (rdeč, #EB1C38): vabilo k oddaji idej. Povezava vodi na
- * /kontakt (obrazca za oddajo idej še ni, zato ga ne simuliramo). Postavitev določa ClosingPair.
+ * obrazec na strani /kontakt (#ideja). Postavitev določa ClosingPair.
  */
 export function ParticipationSection() {
   return (
@@ -30,7 +30,7 @@ export function ParticipationSection() {
         <HandwrittenNote text="čakamo te!" arrow="down" tone="white" tilt={-4} />
         <div className={styles.noteArea}>
           <DrawnStroke viewBox="0 0 120 60" strokes={ideaRays} className={styles.rays} />
-          <IdeaCta label="Predlagaj idejo" href="/kontakt" />
+          <IdeaCta label="Predlagaj idejo" href="/kontakt#ideja" />
         </div>
       </div>
     </section>

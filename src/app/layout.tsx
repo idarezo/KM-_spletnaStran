@@ -15,12 +15,29 @@ const clashGrotesk = localFont({
   display: "swap",
 });
 
+const description =
+  "Klub mariborskih študentov (KMŠ): dogodki, delavnice, koncerti, projekti in članstvo za študente in dijake v Mariboru.";
+
+// Naslov objavljene strani (Vercel ga nastavi sam); potreben za absolutne povezave do slike za deljenje.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: siteConfig.name,
     template: `%s | ${siteConfig.shortName}`,
   },
-  description: `${siteConfig.name} (${siteConfig.shortName}) – spletna stran v pripravi.`,
+  description,
+  openGraph: {
+    type: "website",
+    locale: "sl_SI",
+    siteName: siteConfig.name,
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

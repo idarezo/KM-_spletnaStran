@@ -1,8 +1,9 @@
 import type { ClubEvent, EventStatus } from "@/types/content";
 
-/** Današnji datum kot ISO niz (YYYY-MM-DD, UTC). */
+/** Današnji datum v Sloveniji kot ISO niz (YYYY-MM-DD), ne glede na časovni pas strežnika. */
 export function todayIso(): string {
-  return new Date().toISOString().slice(0, 10);
+  // Zapis "en-CA" je ravno YYYY-MM-DD.
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Ljubljana" }).format(new Date());
 }
 
 /**

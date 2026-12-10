@@ -99,12 +99,6 @@ export interface TeamMember extends BaseContent {
   email?: string | null;
 }
 
-export interface MembershipBenefit extends BaseContent {
-  id: string;
-  title: string;
-  description: string;
-}
-
 export interface HeroPhoto extends BaseContent {
   id: string;
   /** Pot do slike v /public ali URL (pozneje iz CMS). */

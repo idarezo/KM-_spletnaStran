@@ -53,12 +53,13 @@ export default function MembershipPage() {
         >
           <div className={styles.cutouts} aria-hidden="true">
             <Image
-              src="/images/membership/disco-ball.png"
+              src="/images/membership/disco-ball.webp"
               alt=""
               aria-hidden="true"
               width={800}
               height={904}
               sizes="350px"
+              loading="eager"
               className={styles.disco}
             />
           </div>

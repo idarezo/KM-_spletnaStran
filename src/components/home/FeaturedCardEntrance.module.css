@@ -1,0 +1,16 @@
+.entrance {
+  animation: settle 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes settle {
+  from {
+    translate: 0 -2.5rem;
+    rotate: -4deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrance {
+    animation: none;
+  }
+}
