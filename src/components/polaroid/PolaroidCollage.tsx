@@ -7,8 +7,8 @@ import { COLLAGE_SLOTS, COMPACT_QUERY } from "./collageConfig";
 import styles from "./PolaroidCollage.module.css";
 import { PolaroidCard } from "./PolaroidCard";
 
-/** Število kartic z visoko prioriteto nalaganja (toliko jih je vidnih tudi na telefonu). */
-const PRIORITY_COUNT = 9;
+/** Število kartic, ki se naložijo takoj (prve v zaporedju padanja). */
+const EAGER_COUNT = 6;
 
 interface PolaroidCollageProps {
   photos: HeroPhoto[];
@@ -41,7 +41,7 @@ export function PolaroidCollage({ photos }: PolaroidCollageProps) {
             photo={photos[index % photos.length]}
             index={index}
             isRepeat={index >= photos.length}
-            priority={index < PRIORITY_COUNT}
+            priority={index < EAGER_COUNT}
             reducedMotion={reducedMotion}
             compact={compact}
           />

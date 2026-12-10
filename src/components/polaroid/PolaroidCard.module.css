@@ -10,24 +10,7 @@
   width: calc(var(--unit) * var(--scale));
   padding: 0.4rem;
   pointer-events: none;
-  rotate: var(--rotation);
   will-change: transform;
-  /* Vse kartice so vidne najpozneje po približno 300 ms. */
-  animation: drop 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--delay) backwards;
-}
-
-@keyframes drop {
-  from {
-    opacity: 0;
-    translate: var(--from-x) var(--from-y);
-    rotate: var(--from-rotation);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card {
-    animation: none;
-  }
 }
 
 .frame {
@@ -41,8 +24,7 @@
   position: relative;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  /* Nevtralna podlaga, dokler se slika ne naloži. */
-  background: #d9d5ce;
+  background: #ddd;
 }
 
 .image {

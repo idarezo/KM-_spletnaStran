@@ -94,8 +94,8 @@ function buildSlots(): SlotConfig[] {
       desktop: placement,
       mobile: mobile[index] ?? null,
       enterFrom: {
-        x: (random() - 0.5) * 80,
-        y: -(120 + random() * 60),
+        x: (random() - 0.5) * 300,
+        y: -(700 + random() * 200),
       },
       floatY: 4 + random() * 6,
       floatRotate: 1 + random(),
@@ -110,9 +110,9 @@ function buildSlots(): SlotConfig[] {
 export const COLLAGE_SLOTS: SlotConfig[] = buildSlots();
 
 /** Zamik prve kartice po nalaganju (s). */
-export const ENTRY_START_DELAY = 0;
+export const ENTRY_START_DELAY = 0.3;
 /** Zamik med zaporednima karticama (s). */
-export const ENTRY_STAGGER = 0.005;
+export const ENTRY_STAGGER = 0.14;
 /** Čas po vstopu, preden se začne lebdenje (s); kartica se do takrat umiri. */
 export const IDLE_START_OFFSET = 1.6;
 
