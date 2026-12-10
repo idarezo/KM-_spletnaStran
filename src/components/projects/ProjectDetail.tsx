@@ -25,14 +25,14 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
 
   return (
     <>
-      <PageHero title={project.title} lead={project.summary}>
+      <PageHero title={project.title} lead={project.summary} compact>
         <div className={styles.labels}>
           {project.category ? <StickerLabel variant="red">{project.category}</StickerLabel> : null}
           <StickerLabel variant="ink">Projekt</StickerLabel>
         </div>
       </PageHero>
 
-      <Band tone="cream">
+      <Band tone="cream" spacing="tight">
         {project.image ? (
           <Reveal>
             <div className={styles.photo}>

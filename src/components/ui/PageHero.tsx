@@ -27,6 +27,8 @@ interface PageHeroProps {
   underline?: boolean;
   /** Ozadje s teksturo zmečkanega papirja (le za kremni ton), z rahlim kremnim prekrivnim slojem. */
   paper?: boolean;
+  /** Pripis ob naslovu: na namizju desno od njega, na ožjih zaslonih pod uvodom. */
+  aside?: ReactNode;
 }
 
 /**
@@ -43,6 +45,7 @@ export function PageHero({
   echo = false,
   underline = false,
   paper = false,
+  aside,
 }: PageHeroProps) {
   const text = (
     <>
@@ -53,7 +56,7 @@ export function PageHero({
 
   return (
     <section
-      className={`${styles.hero} ${styles[tone]} ${decoration ? styles.hasDecoration : ""} ${compact ? styles.compact : ""} ${underline ? styles.underlined : ""} ${paper ? styles.paper : ""}`}
+      className={`${styles.hero} ${styles[tone]} ${decoration ? styles.hasDecoration : ""} ${compact ? styles.compact : ""} ${underline ? styles.underlined : ""} ${paper ? styles.paper : ""} ${aside ? styles.hasAside : ""}`}
     >
       <div className={styles.titleWrap}>
         {echo ? (
@@ -85,6 +88,7 @@ export function PageHero({
       ) : (
         text
       )}
+      {aside ? <div className={styles.aside}>{aside}</div> : null}
     </section>
   );
 }

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EventDetail } from "@/components/events/EventDetail";
-import { getEventBySlug, getEvents } from "@/lib/content";
+import { getEventBySlug, getEvents, getPastEvents, getUpcomingEvents } from "@/lib/content";
+
+// Da dogodek po datumu sam preide med pretekle (kot na strani /dogodki).
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   const events = await getEvents();
@@ -22,5 +25,10 @@ export default async function EventPage({ params }: PageProps<"/dogodki/[slug]">
   const event = await getEventBySlug(slug);
   if (!event) notFound();
 
-  return <EventDetail event={event} />;
+  // Trije najbližji drugi prihajajoči dogodki; če jih ni dovolj, še zadnji pretekli.
+  const others = [...(await getUpcomingEvents(4)), ...(await getPastEvents())]
+    .filter((item) => item.slug !== event.slug)
+    .slice(0, 3);
+
+  return <EventDetail event={event} others={others} />;
 }

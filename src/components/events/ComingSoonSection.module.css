@@ -1,0 +1,100 @@
+/*
+ * Prazno stanje »Prihajajoči dogodki«. Temna sekcija: levo naslov, besedilo in gumb, desno
+ * fotografija izložbe z napisom COMING SOON (višina slike = višina sekcije, razmerje 3:2),
+ * katere levi rob mehko zbledi v temno ozadje. Pripis leži pod napisom na sliki.
+ */
+.section {
+  /* Višina sekcije; širina slike je 1,5 × višina (razmerje 3:2). */
+  --h: clamp(28rem, 58vh, 40rem);
+  --img-w: calc(var(--h) * 1.5);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: var(--h);
+  margin: clamp(1.5rem, 4vw, 3rem) calc(-1 * var(--page-gutter)) 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--page-gutter) clamp(2rem, 3.5vw, 3rem);
+  overflow: hidden;
+  background-color: #111;
+  background-image:
+    linear-gradient(
+      to right,
+      #111 calc(100% - var(--img-w)),
+      rgb(17 17 17 / 0) calc(100% - var(--img-w) * 0.6)
+    ),
+    linear-gradient(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.25)),
+    url("/images/events/coming-soon.webp");
+  background-position:
+    left,
+    right center,
+    right center;
+  background-repeat: no-repeat;
+  background-size:
+    100% 100%,
+    var(--img-w) 100%,
+    auto 100%;
+  color: #fff;
+}
+
+.heading {
+  font-size: clamp(1.1rem, 2vw, 1.75rem);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Pripis »s flomastrom na steklo«: pod napisom COMING SOON na sliki. */
+.note {
+  position: absolute;
+  top: calc(var(--h) * 0.6);
+  left: calc(100% - var(--img-w) * 0.62);
+  font-size: clamp(1.4rem, 2.6vw, 2.5rem);
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  /* Besedilo ne sme zaiti na napis na sliki. */
+  max-width: min(26rem, calc(100% - var(--img-w) - 1.5rem));
+  margin-top: auto;
+}
+
+.text {
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.5;
+}
+
+/* Tablica in telefon: slika na vrhu (napis viden), naslov, besedilo in gumb pod njo. */
+@media (max-width: 59.99rem) {
+  .section {
+    --img-h: 66.7vw;
+    height: auto;
+    gap: 1.25rem;
+    padding-top: calc(var(--img-h) + 1.5rem);
+    background-image:
+      linear-gradient(to bottom, rgb(17 17 17 / 0) calc(var(--img-h) * 0.7), #111 var(--img-h)),
+      linear-gradient(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.25)),
+      url("/images/events/coming-soon.webp");
+    background-position:
+      top,
+      top,
+      top;
+    background-size:
+      100% var(--img-h),
+      100% var(--img-h),
+      100% auto;
+  }
+
+  .note {
+    top: calc(var(--img-h) * 0.6);
+    left: var(--page-gutter);
+    font-size: 1.7rem;
+  }
+
+  .bottom {
+    max-width: 26rem;
+    margin-top: 0;
+  }
+}

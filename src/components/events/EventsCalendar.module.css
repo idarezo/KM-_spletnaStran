@@ -1,7 +1,4 @@
-/*
- * Editorial koledar. Osnova (ožji zaslon) je seznam dni z dogodki; od 60rem naprej mreža
- * ponedeljek–nedelja. Brez senc in zaobljenih robov, tanke črte in velika tipografija.
- */
+/* Mesečni koledar: naslov meseca z legendo in puščicama; mreži sta v CalendarChips in CalendarMobile. */
 .calendar {
   --rule: rgba(24, 24, 24, 0.16);
 
@@ -124,329 +121,32 @@
   }
 }
 
-/* ── Ožji zaslon: seznam dni z dogodki ─────────────────────────────────────── */
+/* Namizje: mreža s čipi. Ožje: mreža s pikicami in seznam dneva. */
 .weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.weekdays span {
+  padding: 0.35rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.desktop {
   display: none;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  list-style: none;
-}
-
-.day {
-  display: grid;
-  min-width: 0;
-  grid-template-columns: 3.25rem minmax(0, 1fr);
-  gap: 0.75rem;
-  padding-block: 0.85rem;
-  border-bottom: 1px solid var(--rule);
-}
-
-.empty,
-.outside {
-  display: none;
-}
-
-.dayHead {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.2rem;
-}
-
-.number {
-  font-size: 2.25rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 0.9;
-}
-
-.hasEvents .number {
-  color: var(--color-primary);
-}
-
-.pastDay .number {
-  color: #77736f;
-}
-
-.weekday {
-  color: var(--color-muted);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.todayLabel {
-  padding: 0.1rem 0.35rem;
-  background: var(--color-primary);
-  color: var(--color-white);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.cards {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-/* Kartica: na ožjem zaslonu slika levo, besedilo desno. */
-.card {
-  display: grid;
-  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
-  align-items: start;
-  gap: 0.75rem;
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-.card:focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
-.media {
-  position: relative;
-  display: block;
-  aspect-ratio: 5 / 4;
-  overflow: hidden;
-}
-
-.image {
-  object-fit: cover;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.card:hover .image,
-.card:focus-visible .image {
-  transform: scale(1.07) rotate(-1.5deg);
-}
-
-.placeholder {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  font-size: 2.5rem;
-}
-
-.body {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-/* Oznaka kategorije: majhen listek v spodnjem levem kotu slike. */
-.category {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  display: flex;
-  max-width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.25rem 0.4rem 0.15rem 0;
-  background: var(--color-white);
-  color: var(--color-ink);
-  font-size: 0.52rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.swatch {
-  flex: none;
-  width: 0.55rem;
-  height: 0.55rem;
-  outline: 1px solid rgba(24, 24, 24, 0.25);
-}
-
-.title {
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.08;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-}
-
-.card:hover .title,
-.card:focus-visible .title {
-  color: var(--color-burgundy);
-}
-
-.time {
-  color: var(--color-muted);
-  font-size: 0.8rem;
-  line-height: 1.3;
-}
-
-/* Pretekli dogodki: razbarvana slika in umirjeno besedilo; ob hoverju dobijo barvo. */
-.pastCard .media {
-  filter: saturate(0.25) opacity(0.78);
-  transition: filter 0.3s ease;
-}
-
-.pastCard .title {
-  color: #5f5b57;
-}
-
-.pastCard:hover .media,
-.pastCard:focus-visible .media {
-  filter: none;
-}
-
-.burgundy {
-  background: var(--color-burgundy);
-  color: var(--color-white);
-}
-
-.primary {
-  background: var(--color-primary);
-  color: var(--color-white);
-}
-
-.yellow {
-  background: var(--color-yellow);
-  color: var(--color-ink);
-}
-
-.ink {
-  background: var(--color-ink);
-  color: var(--color-white);
-}
-
-.white {
-  background: var(--color-white);
-  color: var(--color-ink);
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Tablica: seznam v dveh stolpcih. */
-@media (min-width: 40rem) and (max-width: 59.99rem) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1.5rem;
-  }
-}
-
-/* ── Namizje: mreža ponedeljek–nedelja ─────────────────────────────────────── */
 @media (min-width: 60rem) {
-  .weekdays {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    border-bottom: 1px solid var(--color-ink);
+  .desktop {
+    display: block;
   }
 
-  .weekdays span {
-    padding: 0.4rem 0.55rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-
-  .grid {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    border-left: 1px solid var(--rule);
-  }
-
-  .day {
-    position: relative;
-    display: flex;
-    min-height: 3rem;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 0.35rem 0.35rem 0.5rem;
-    border-right: 1px solid var(--rule);
-  }
-
-  .hasEvents {
-    background: var(--color-white);
-  }
-
-  .today {
-    box-shadow: inset 0 3px 0 var(--color-primary);
-  }
-
-  .outside {
-    display: flex;
-  }
-
-  .outside .number {
-    color: rgba(24, 24, 24, 0.2);
-  }
-
-  .dayHead {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .number {
-    font-size: clamp(1.25rem, 1.8vw, 1.7rem);
-  }
-
-  /* Na dnevih z dogodki je datum na sliki (listek v zgornjem levem kotu), da so tedni nižji. */
-  .hasEvents .dayHead {
-    position: absolute;
-    z-index: 1;
-    top: 0.35rem;
-    left: 0.35rem;
-    gap: 0.35rem;
-    padding: 0 0.5rem 0.3rem 0;
-    background: var(--color-white);
-  }
-
-  .weekday {
+  .mobile {
     display: none;
-  }
-
-  .card {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.35rem;
-  }
-
-  .title {
-    font-size: clamp(0.75rem, 0.98vw, 0.95rem);
-    /* Dolgi naslovi največ dve vrstici, da vrstice tednov ostanejo nizke. */
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  .category {
-    font-size: 0.55rem;
-    letter-spacing: 0.05em;
-  }
-
-  .body {
-    gap: 0.15rem;
-  }
-
-  .time {
-    font-size: 0.74rem;
   }
 }
 
@@ -456,14 +156,7 @@
     animation: none;
   }
 
-  .navButton,
-  .image,
-  .pastCard .media {
+  .navButton {
     transition: none;
-  }
-
-  .card:hover .image,
-  .card:focus-visible .image {
-    transform: none;
   }
 }

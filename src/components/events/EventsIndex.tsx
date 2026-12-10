@@ -2,10 +2,14 @@ import { CategoryFilter, FilterItem } from "@/components/ui/CategoryFilter";
 import { Reveal } from "@/components/ui/Reveal";
 import type { ClubEvent } from "@/types/content";
 import { todayIso } from "@/lib/eventStatus";
+import { BoardLayers } from "./BoardLayers";
+import { ComingSoonSection } from "./ComingSoonSection";
+import { EventsBoard } from "./EventsBoard";
+import boardStyles from "./EventsBoard.module.css";
 import { eventRowItemClass, EventRowLink } from "./EventRow";
 import { EventsCalendar } from "./EventsCalendar";
-import { EventsEmptyState } from "./EventsEmptyState";
 import { EventsViewSwitch } from "./EventsViewSwitch";
+import { FadeOnFilter } from "./FadeOnFilter";
 import styles from "./EventsIndex.module.css";
 
 interface EventsIndexProps {
@@ -33,19 +37,25 @@ export function EventsIndex({ upcoming, past }: EventsIndexProps) {
   const categories = [...new Set([...upcoming, ...past].map((event) => event.category).filter(Boolean))] as string[];
 
   return (
+    <div className={styles.explorer}>
     <CategoryFilter categories={categories}>
       <EventsViewSwitch
         calendar={<EventsCalendar events={[...upcoming, ...past]} today={todayIso()} />}
         list={
           <>
-            <section aria-labelledby="upcoming-heading" className={styles.section}>
-              <Reveal>
-                <h2 id="upcoming-heading" className={styles.heading}>
-                  Prihajajoči dogodki
-                </h2>
-              </Reveal>
-              {upcoming.length > 0 ? <EventRows events={upcoming} /> : <EventsEmptyState />}
-            </section>
+            {upcoming.length > 0 ? (
+              <section aria-labelledby="upcoming-heading" className={boardStyles.board}>
+                <BoardLayers />
+                <Reveal>
+                  <h2 id="upcoming-heading" className={boardStyles.heading}>
+                    Prihajajoči dogodki
+                  </h2>
+                </Reveal>
+                <EventsBoard events={upcoming} />
+              </section>
+            ) : (
+              <ComingSoonSection />
+            )}
 
             {past.length > 0 ? (
               <section aria-labelledby="archive-heading" className={styles.section}>
@@ -54,12 +64,15 @@ export function EventsIndex({ upcoming, past }: EventsIndexProps) {
                     Arhiv: pretekli dogodki
                   </h2>
                 </Reveal>
-                <EventRows events={past} />
+                <FadeOnFilter>
+                  <EventRows events={past} />
+                </FadeOnFilter>
               </section>
             ) : null}
           </>
         }
       />
     </CategoryFilter>
+    </div>
   );
 }

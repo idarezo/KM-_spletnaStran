@@ -62,7 +62,7 @@ export function EventRowLink({ event }: EventRowProps) {
       </span>
       <span className={styles.heading}>
         {event.category ? <span className={styles.category}>{event.category}</span> : null}
-        {event.sticker ? <span className={styles.sticker}>{event.sticker}</span> : null}
+        {event.sticker && status !== "past" ? <span className={styles.sticker}>{event.sticker}</span> : null}
         <h3 className={styles.title}>{event.title}</h3>
       </span>
       <span className={styles.details}>

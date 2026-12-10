@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { EventsIndex } from "@/components/events/EventsIndex";
+import { MonthNote } from "@/components/events/MonthNote";
 import { Band } from "@/components/ui/Band";
 import { CTASection } from "@/components/ui/CTASection";
 import { PageHero } from "@/components/ui/PageHero";
 import { socialLinks } from "@/data/site";
-import { getPastEvents, getUpcomingEvents } from "@/lib/content";
+import { getEvents, getPastEvents, getUpcomingEvents } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Dogodki",
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default async function EventsPage() {
-  const [upcoming, past] = await Promise.all([
+  const [events, upcoming, past] = await Promise.all([
+    getEvents(),
     getUpcomingEvents(100),
     getPastEvents(),
   ]);
@@ -24,10 +26,10 @@ export default async function EventsPage() {
   return (
     <>
       <PageHero
-        echo
         underline
+        echo
         title="Kaj dogaja?"
-        lead="Poglej, kje se naslednjič vidimo."
+        aside={<MonthNote events={events} />}
         compact
       />
       <Band tone="cream" spacing="tight">

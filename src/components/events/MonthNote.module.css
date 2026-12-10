@@ -1,0 +1,57 @@
+/* Rokopisni pripis s povzetkom meseca. Telefon in tablica: manjši, pod naslovom, s kratko puščico. */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: rotate(-4deg);
+  transform-origin: left center;
+}
+
+.text {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.line {
+  display: block;
+}
+
+.number {
+  font-size: 1.35em;
+  font-weight: 700;
+  line-height: 0.8;
+}
+
+/* Kratka puščica pod začetkom napisa, nagnjena navzdol levo proti deski. */
+.arrow svg {
+  width: 1.4rem;
+}
+
+@media (min-width: 64rem) {
+  .wrap {
+    align-items: center;
+    text-align: center;
+    transform-origin: center;
+  }
+
+  .text {
+    font-size: clamp(1.75rem, 2.7vw, 2.6rem);
+  }
+
+  /* Puščica tik pod napisom; ne vpliva na njegovo navpično poravnavo. */
+  .wrap {
+    position: relative;
+  }
+
+  .arrow {
+    position: absolute;
+    top: 100%;
+    left: 3rem;
+    margin-top: -0.15rem;
+  }
+
+  .arrow svg {
+    width: 1.6rem;
+  }
+}

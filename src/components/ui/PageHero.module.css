@@ -185,3 +185,30 @@
 .underlined .lead {
   margin-top: clamp(1.75rem, 3.2vw, 3rem);
 }
+
+/* Pripis ob naslovu (npr. povzetek meseca na strani Dogodki). */
+.aside {
+  margin-top: 1.25rem;
+}
+
+/* Prazen aside (pripis se ne prikaže) ne sme pustiti odmika. */
+.aside:empty {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .hasAside {
+    position: relative;
+  }
+
+  .aside {
+    position: absolute;
+    /* Navpično na sredini naslova (zgornji odmik glave in višina ene vrstice naslova). */
+    display: flex;
+    align-items: center;
+    top: clamp(2.5rem, 6vw, 5rem);
+    height: calc(clamp(2.5rem, 8.2vw, 7.5rem) * 0.92);
+    right: clamp(var(--page-gutter), 8vw, 10rem);
+    margin-top: 0;
+  }
+}
