@@ -2,12 +2,12 @@ import { CategoryFilter, FilterItem } from "@/components/ui/CategoryFilter";
 import { Reveal } from "@/components/ui/Reveal";
 import type { ClubEvent } from "@/types/content";
 import { todayIso } from "@/lib/eventStatus";
-import { ComingSoonSection } from "./ComingSoonSection";
 import { EventsBoard } from "./EventsBoard";
 import boardStyles from "./EventsBoard.module.css";
 import { eventRowItemClass, EventRowLink } from "./EventRow";
 import { EventsCalendar } from "./EventsCalendar";
 import { EventsViewSwitch } from "./EventsViewSwitch";
+import { InstagramCta } from "./InstagramCta";
 import { FadeOnFilter } from "./FadeOnFilter";
 import styles from "./EventsIndex.module.css";
 
@@ -30,7 +30,7 @@ function EventRows({ events }: { events: ClubEvent[] }) {
 
 /**
  * Dogodki v koledarskem ali seznamskem pogledu z istim filtrom kategorij. Seznam ima dva dela: prihajajoči (najbližji prvi) in arhiv
- * preteklih (najnovejši prvi). Brez prihajajočih se prikaže igrivo prazno stanje (brez izmišljenih dogodkov).
+ * preteklih (najnovejši prvi). Brez prihajajočih ostane ista deska z napisom, da jih še ni, in enim listkom.
  */
 export function EventsIndex({ upcoming, past }: EventsIndexProps) {
   const categories = [...new Set([...upcoming, ...past].map((event) => event.category).filter(Boolean))] as string[];
@@ -42,20 +42,27 @@ export function EventsIndex({ upcoming, past }: EventsIndexProps) {
         calendar={<EventsCalendar events={[...upcoming, ...past]} today={todayIso()} />}
         list={
           <>
-            {upcoming.length > 0 ? (
-              <section aria-labelledby="upcoming-heading" className={boardStyles.board}>
-                {/* Svetel sloj čez les (okras). */}
-                <span className={boardStyles.shade} aria-hidden="true" />
-                <Reveal>
-                  <h2 id="upcoming-heading" className={boardStyles.heading}>
-                    Prihajajoči dogodki
-                  </h2>
-                </Reveal>
+            <section
+              aria-labelledby="upcoming-heading"
+              className={upcoming.length > 0 ? boardStyles.board : `${boardStyles.board} ${boardStyles.boardEmpty}`}
+            >
+              {/* Svetel sloj čez les (okras). */}
+              <span className={boardStyles.shade} aria-hidden="true" />
+              <Reveal>
+                <h2 id="upcoming-heading" className={boardStyles.heading}>
+                  {upcoming.length > 0 ? "Prihajajoči dogodki" : "Prihajajočih dogodkov še ni"}
+                </h2>
+              </Reveal>
+              {upcoming.length > 0 ? (
                 <EventsBoard events={upcoming} />
-              </section>
-            ) : (
-              <ComingSoonSection />
-            )}
+              ) : (
+                <div className={`${boardStyles.note} ${boardStyles.emptyNote} ${boardStyles.soonNote}`}>
+                  <span className={boardStyles.pin} aria-hidden="true" />
+                  <p>Čuj, nekaj se kuha!</p>
+                  <InstagramCta />
+                </div>
+              )}
+            </section>
 
             {past.length > 0 ? (
               <section aria-labelledby="archive-heading" className={styles.section}>

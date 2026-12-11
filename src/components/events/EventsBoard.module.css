@@ -299,6 +299,25 @@
   }
 }
 
+/* Brez prihajajočih dogodkov: deska je visoka le toliko, kot potrebuje en listek na začetku. */
+.board.boardEmpty {
+  height: auto;
+  padding-bottom: 2.25rem;
+}
+
+.note.soonNote {
+  flex: none;
+  gap: 1.25rem;
+  width: min(22rem, 100%);
+  /* Levo, poravnan z naslovom (tako kot listki z dogodki). */
+  align-self: flex-start;
+  margin: 2rem 0 0;
+}
+
+.note.soonNote:hover {
+  transform: rotate(var(--tilt));
+}
+
 /* Telefon: nižja deska, ožji listki (naslednji pokuka izza roba), drsenje s prstom brez puščic. */
 @media (max-width: 47.99rem) {
   .board {
